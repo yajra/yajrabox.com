@@ -50,7 +50,11 @@ for (const file of files.filter(file => file.endsWith('.html'))) {
     assert.equal(count(/data-full-width-responsive="true"/g), monetized ? 2 : 0);
     assert(!html.includes('{{package}}') && !html.includes('{{version}}'), `Unresolved link: ${path}`);
     if (docs) {
-        assert(html.includes('id="indexed-nav"') && html.includes('id="version-switcher"'), `Navigation: ${file}`);
+        for (const id of ['indexed-nav', 'package-switcher', 'version-switcher', 'main-content']) {
+            assert(html.includes(`id="${id}"`), `Missing ${id}: ${file}`);
+        }
+        assert.equal(count(/<h1\b/g), 1, `Page title: ${file}`);
+        if (/<h[23] id="/.test(html)) assert(html.includes('aria-label="On this page"'), `Outline: ${file}`);
         if (production) assert(/data-search-key="[^"]+"/.test(html) && /data-app-id="[^"]+"/.test(html), 'Missing Algolia configuration');
     }
     anchors.set(path, new Set(Array.from(html.matchAll(/<[\w-]+[^>]*\s(?:id|name)="([^"]+)"/g), match => match[1])));

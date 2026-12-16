@@ -6,13 +6,13 @@ const editions = readEditions();
 ---
 <BaseLayout title="Page not found" missing>
     <Header />
-    <main class="mx-auto max-w-screen-md px-8 py-16">
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-screen-md px-8 py-16">
         <h1 class="text-4xl font-bold">Page not found</h1>
         <section class="mt-6" id="alternatives" hidden data-editions={JSON.stringify(editions)}>
             <p>This page is available in other documentation versions.</p>
-            <ul class="list-custom mt-4 space-y-2 text-blue-800"></ul>
+            <ul class="list-custom mt-4 space-y-2 text-blue-800 dark:text-blue-500"></ul>
         </section>
-        <p class="mt-6"><a class="text-blue-800 underline" href="/docs">Browse documentation</a></p>
+        <p class="mt-6"><a class="text-blue-800 dark:text-blue-500 underline" href="/docs">Browse documentation</a></p>
     </main>
     <script is:inline>
         const [, prefix, pkg, , page] = location.pathname.split('/');

@@ -2,6 +2,33 @@ import { parseFrontmatter } from 'astro/markdown';
 import { packages } from '../config/docs.mjs';
 import { readPage } from './editions.mjs';
 
+/**
+ * A guide may have been added after an older release or retired in a newer one.
+ * @param {keyof typeof packages} pkg
+ * @param {string} page
+ * @param {Set<string>} ids
+ */
+export function guideVersions(pkg, page, ids) {
+    return packages[pkg].versions.map(version => {
+        const base = `${pkg}/${version}`;
+        const target = ids.has(`${base}/${page}`) ? page : 'installation';
+        return { version, href: `/docs/${base}/${target}` };
+    });
+}
+
+/**
+ * Read the final IDs after formatHtml has restored historical section anchors.
+ * @param {string} html
+ */
+export function articleParts(html) {
+    const heading = html.match(/<h1\b[^>]*>.*?<\/h1>/s)?.[0];
+    // Some older guides also used top-level headings for sections.
+    const body = heading ? html.replace(heading, '').replace(/<(\/?)h1\b/g, '<$1h2') : html;
+    const sections = Array.from(body.matchAll(/<h([23]) id="([^"]+)">(.*?)<\/h\1>/gs),
+        ([, level, id, label]) => ({ level, id, label: label.replace(/<[^>]+>/g, '') }));
+    return { heading, body, sections };
+}
+
 export function replaceLinks(markdown, pkg, version) {
     // Keep corrections to historical links here, without rewriting the source checkouts.
     const base = `/docs/${pkg}/${version}`;
@@ -90,7 +117,7 @@ export function prepareMarkdown(markdown, pkg, version) {
 // Keep historical anchor URLs even when the heading's generated slug is different.
 export function formatHtml(html, base) {
     return html
-        .replace(/<h1 id="[^"]+">/g, '<h1>')
+        .replace(/<h1 id="[^"]+">/, '<h1>')
         .replaceAll('<table>', '<div class="table-scroll"><table>').replaceAll('</table>', '</table></div>')
         .replace(/(?:<p>)?<a name="([\w.-]+)"><\/a>(?:<\/p>)?\s*<h([1-6])[^>]*>(.*?)<\/h\2>/gs,
             (_, id, level, text) => `<h${level} id="${id}"><a href="#${id}">${text}</a></h${level}>`)
@@ -98,11 +125,11 @@ export function formatHtml(html, base) {
         .replace(/<blockquote>\s*<p><strong>(TIP|NOTE|INFO|WARNING|IMPORTANT|CAUTION|VIDEO|LARACASTS|Warning|Note)<\/strong>\s*/g,
             (_, label) => {
                 const type = label.toLowerCase();
-                const [icon, color] = ['tip', 'info', 'note'].includes(type)
-                    ? ['lightbulb', 'bg-purple-600']
+                const icon = ['tip', 'info', 'note'].includes(type)
+                    ? 'lightbulb'
                     : ['video', 'laracasts'].includes(type)
-                        ? ['laracast', 'bg-blue-600']
-                        : ['exclamation', 'bg-red-600'];
-                return `<blockquote class="callout"><div class="${color}"><img src="/img/callouts/${icon}.min.svg" alt="${type}"></div><p>`;
+                        ? 'laracast'
+                        : 'exclamation';
+                return `<blockquote class="callout"><img src="/img/callouts/${icon}.min.svg" alt="${type}"><p>`;
             });
 }

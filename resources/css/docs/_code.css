@@ -1,51 +1,72 @@
-:not(pre) > code {
-	color: theme('colors.gray.900');
-	background: none;
-	text-align: left;
-	white-space: pre;
-	word-spacing: normal;
-	word-break: normal;
-	word-wrap: normal;
-	tab-size: 4;
-	hyphens: none;
+.guide-copy {
+    --astro-code-foreground: var(--ink);
+    --astro-code-background: transparent;
+    --astro-code-token-comment: var(--muted);
+    --astro-code-token-constant: var(--accent);
+    --astro-code-token-keyword: var(--accent);
+    --astro-code-token-function: var(--accent);
+    --astro-code-token-link: var(--link);
+    --astro-code-token-string: var(--link);
+    --astro-code-token-string-expression: var(--link);
+    --astro-code-token-parameter: var(--ink);
+    --astro-code-token-punctuation: var(--ink);
+
+    code { font-family: var(--mono); letter-spacing: normal; }
+    :not(pre) > code {
+        padding: .1em .25em;
+        background: var(--hover);
+        color: var(--ink);
+        font-size: .875em;
+        white-space: normal;
+    }
+    .code-block-wrapper {
+        position: relative;
+        margin-block: 1.5rem;
+        border: 1px solid var(--rule);
+        background: var(--paper);
+        counter-reset: line;
+    }
+    pre {
+        margin: 0 2.75rem 0 0;
+        padding: 1rem .5rem 1rem 1rem;
+        tab-size: 4;
+        white-space: pre;
+        overflow-x: auto;
+        font-size: .8125rem;
+        line-height: 1.625rem;
+    }
+    .line::before {
+        counter-increment: line;
+        content: counter(line);
+        display: inline-block;
+        min-width: 2ch;
+        margin-right: 2ch;
+        text-align: right;
+        color: var(--muted);
+        user-select: none;
+    }
+    .code-block-wrapper .copyBtn {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        right: .5rem;
+        top: .8125rem;
+        width: 2rem;
+        height: 2rem;
+        background: var(--paper);
+        color: var(--muted);
+    }
+    .copyBtn svg { width: 1rem; height: 1rem; }
+    .code-block-wrapper .copyBtn:hover { color: var(--accent); }
 }
 
-.docs_main :not(pre) > code {
-    display: inline-flex;
-    padding: 0 .125rem;
-    border-radius: .125rem;
-    max-width: 100%;
-    overflow-x: auto;
-    vertical-align: middle;
-	@apply dark:bg-dark-600 dark:text-red-600;
-}
-
-pre {
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    overflow-x: auto;
-	tab-size: 4;
-	white-space: pre;
-	word-spacing: normal;
-	word-break: normal;
-	word-wrap: normal;
-    box-shadow: 0 1px 1px rgb(0 0 0 / 8%);
-    @apply relative bg-dark-600 rounded-lg;
-}
-
-.code-block-wrapper .copyBtn {
-    @apply absolute right-2 top-2 outline-none text-gray-200 hover:text-gray-500 opacity-25 hover:opacity-100;
-}
-
-pre .copyBtn:hover,
-pre .copyBtn:focus,
-pre .copyBtn:active {
-    @apply text-white outline-none;
-}
-
-.docs_main pre.astro-code code {
-    display: block;
-    min-width: max-content;
-    padding: 1rem;
-    color: inherit;
+.dark .guide-copy {
+    --astro-code-foreground: #babed8;
+    --astro-code-token-constant: #f78c6c;
+    --astro-code-token-keyword: #c792ea;
+    --astro-code-token-function: #ffcb6b;
+    --astro-code-token-string: #c3e88d;
+    --astro-code-token-string-expression: #c3e88d;
+    --astro-code-token-parameter: #f07178;
+    --astro-code-token-punctuation: #89ddff;
 }

@@ -1,0 +1,73 @@
+.site {
+    --navy: #2a2e45;
+    --coral: #f45260;
+    --paper: theme('colors.white');
+    --bar: theme('colors.gray.50');
+    --ink: var(--navy);
+    --copy: theme('colors.gray.700');
+    --muted: #6a6c7c;
+    --line: theme('colors.gray.200');
+    --rule: theme('colors.gray.300');
+    --hover: theme('colors.gray.100');
+    --accent: color-mix(in srgb, var(--coral) 78%, black);
+    --link: theme('colors.blue.800');
+    --mono: 'source-code-pro', ui-monospace, monospace;
+    --toolbar: 3rem;
+    --gutter: 1.5rem;
+    background: var(--paper);
+    color: var(--copy);
+    font-size: .875rem;
+    line-height: 1.25rem;
+    letter-spacing: -.01em;
+}
+
+.dark .site {
+    --paper: theme('colors.dark.700');
+    --bar: theme('colors.dark.800');
+    --ink: theme('colors.gray.100');
+    --copy: theme('colors.gray.300');
+    --muted: theme('colors.gray.400');
+    --line: theme('colors.dark.600');
+    --rule: theme('colors.dark.500');
+    --hover: theme('colors.dark.600');
+    --accent: color-mix(in srgb, var(--coral) 76%, white);
+    --link: theme('colors.blue.500');
+    color-scheme: dark;
+}
+
+.site {
+    :is(button, summary) { cursor: pointer; }
+    :is(a, button, summary, pre):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    summary { display: flex; align-items: center; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+        content: "";
+        width: .375rem;
+        height: .375rem;
+        margin: 0 .25rem;
+        border: solid var(--muted);
+        border-width: 0 1px 1px 0;
+        transform: rotate(45deg) translate(-1px, -1px);
+        flex: none;
+    }
+    :is(.masthead, .guide-search, .search-box) svg:not(.brand svg, .theme-switcher svg) {
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .eyebrow, .guide-copy table th {
+        color: var(--muted);
+        font: .6875rem/.875rem var(--mono);
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+}
+
+@media (min-width: 48rem) {
+    .site { --toolbar: 4rem; --gutter: 3rem; }
+}
+@media (min-width: 64rem) {
+    .site { --gutter: 2rem; }
+}

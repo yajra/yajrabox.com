@@ -1,17 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
 import DocsLayout from '../../../../layouts/DocsLayout.astro';
+import type { packages } from '../../../../config/docs.mjs';
+import { guideVersions } from '../../../../lib/documentation.mjs';
 
 export async function getStaticPaths() {
     const entries = await getCollection('docs');
+    const ids = new Set(entries.map(entry => entry.id));
     return entries.flatMap(entry => {
         const { pkg, version, page } = entry.data;
+        const versions = guideVersions(pkg as keyof typeof packages, page, ids);
         const names = page === 'installation' ? [undefined, page] : [page];
         return names.map(name => ({
             params: { package: pkg, version, page: name },
-            props: { entry },
+            props: { entry, versions },
         }));
     });
 }
 ---
-<DocsLayout entry={Astro.props.entry} />
+<DocsLayout entry={Astro.props.entry} versions={Astro.props.versions} />

@@ -1,19 +1,40 @@
 ---
 import { packages, versionLabel } from '../config/docs.mjs';
-interface Props { pkg: keyof typeof packages; version: string; page: string }
-const { pkg, version, page } = Astro.props;
+import type { guideVersions } from '../lib/documentation.mjs';
+
+interface Props {
+    pkg: keyof typeof packages;
+    version: string;
+    versions: ReturnType<typeof guideVersions>;
+}
+const { pkg, version, versions } = Astro.props;
+const choices = [
+    {
+        id: 'package-switcher', label: 'Package', value: packages[pkg].title,
+        options: Object.entries(packages).map(([name, item]) => ({
+            label: item.title, href: `/docs/${name}/${item.current}/installation`, selected: pkg === name,
+        })),
+    },
+    {
+        id: 'version-switcher', label: 'Version', value: versionLabel(version),
+        options: versions.map(item => ({
+            label: versionLabel(item.version), href: item.href, selected: version === item.version,
+        })),
+    },
+];
 ---
-<div class="w-full lg:w-40 lg:pl-12">
-    <label class="text-gray-600 dark:text-gray-400 text-xs tracking-widest uppercase" for="version-switcher">Version</label>
-    <div class="relative w-full">
-        <select id="version-switcher" aria-label="Laravel version"
-            class="appearance-none w-full px-0 py-1 tracking-wide cursor-pointer bg-transparent"
-            x-on:change="window.location.assign($event.target.value)">
-            {packages[pkg].versions.map(key => (
-                <option selected={version === key} value={`/docs/${pkg}/${key}/${page}`}>{versionLabel(key)}</option>
+{choices.map(({ id, label, value, options }) => (
+    <details {id} name="edition" x-on:click.outside="$el.open = false"
+        x-on:focusin.outside="if ($event.target.tabIndex >= 0) $el.open = false"
+        x-on:toggle-search-modal.window="$el.open = false"
+        x-on:keydown.escape="if ($el.open) { $el.open = false; $el.querySelector('summary').focus() }">
+        <summary x-on:click="siteMenu = false; navIsOpen = false" aria-label={`${label}: ${value}`}>
+            <span>{value.startsWith('Laravel ') && <span class="package-prefix">Laravel </span>}{value.replace(/^Laravel /, '')}</span>
+        </summary>
+        <div class="options">
+            {options.map(option => (
+                <a href={option.href} aria-current={option.selected ? 'true' : undefined}>{option.label}</a>
             ))}
-        </select>
-        <img class="absolute top-2.5 right-0 w-2.5 h-2.5 pointer-events-none dark:hidden" src="/img/icons/drop_arrow.min.svg" alt="" />
-        <img class="absolute top-2.5 right-0 w-2.5 h-2.5 pointer-events-none hidden dark:block" src="/img/icons/drop_arrow.dark.min.svg" alt="" />
-    </div>
-</div>
+        </div>
+    </details>
+))}

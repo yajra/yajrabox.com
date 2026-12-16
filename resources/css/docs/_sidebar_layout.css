@@ -1,83 +1,145 @@
-.docs_sidebar {
-    h3 {
-        font-size: 1.25em;
-        font-weight: 500;
-        line-height: 1.25em;
-        letter-spacing: -.33px;
-        margin-top: 1.5em;
-        margin-bottom: 0.75em;
+.docs-grid {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+
+    #guide-menu {
+        display: none;
+        flex-direction: column;
+        height: calc(100dvh - var(--header));
+        background: var(--paper);
     }
-
-    ul {
-        list-style-type: none;
-        margin: 0;
-        padding: 0;
-
-        li {
+    .search-box {
+        margin-inline: 2rem;
+        padding-block: 1.5rem;
+        border-bottom: 1px solid var(--rule);
+    }
+    .search-box button {
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+        width: 100%;
+        height: 2rem;
+        padding-inline: .625rem;
+        border: 1px solid var(--line);
+    }
+    kbd { margin-left: auto; font: .8125rem var(--mono); color: var(--muted); }
+    .guide-scroll, .page-outline {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--rule) transparent;
+    }
+    .guide-scroll { padding: 1.5rem 2rem 4rem; }
+    .sidebar-ad:not(:empty) { margin-top: 2rem; }
+    #indexed-nav {
+        details + details { margin-top: .125rem; }
+        .eyebrow { padding-block: 1.5rem .75rem; margin-top: 1rem; border-top: 1px solid var(--rule); }
+        summary {
+            justify-content: space-between;
+            gap: .5rem;
+            margin-inline: -.5rem;
+            padding: .375rem .5rem;
+            color: var(--ink);
+            font-weight: 500;
+        }
+        summary::after { width: .25rem; height: .25rem; border-width: 0 1.5px 1.5px 0; }
+        details:not([open]) summary::after { transform: rotate(-45deg); }
+        .guide-links { margin: .25rem 0 .75rem 1px; }
+        a[aria-current] { color: var(--accent); font-weight: 500; }
+    }
+    summary:hover, .search-box button:hover { background: var(--hover); color: var(--ink); }
+    .guide-links {
+        border-left: 1px solid var(--rule);
+        a {
             display: block;
-            padding: .65em 0;
-            white-space: nowrap;
-
-            h2 {
-                display: block;
-                font-size: 0.875em;
-                font-weight: 500;
-                color: theme('colors.gray.900');
-                text-decoration: none;
-                margin-bottom: 0;
-                cursor: pointer;
-                transition: all 0.3s ease;
-
-                &:hover {
-                    transform: translate3d(5px, 0, 0);
-                }
-            }
-
-            a {
-                display: block;
-                font-size: .875em;
-                font-weight: 500;
-                color: theme('colors.gray.900');
-                text-decoration: none;
-                transition: transform 0.3s ease;
-
-                &:hover {
-                    transform: translate3d(5px, 0, 0);
-                }
-            }
+            margin-left: -1px;
+            padding: .25rem .5rem .25rem .875rem;
+            border-left: 1px solid transparent;
+            overflow-wrap: anywhere;
         }
+        a:hover { border-color: var(--muted); color: var(--ink); }
+        a[aria-current] { border-color: var(--coral); color: var(--ink); }
+        a.nested { padding-left: 1.75rem; }
+    }
+    main {
+        display: grid;
+        grid-template-columns: minmax(0, var(--measure));
+        justify-content: center;
+        align-content: start;
+        padding: 2.5rem var(--gutter) 6rem;
+        min-height: calc(100dvh - var(--header));
+        scroll-margin-top: var(--header);
+    }
+    .guide-title .eyebrow { margin-bottom: 1rem; }
+    h1 {
+        color: var(--ink);
+        font-size: 2rem;
+        line-height: 1.15;
+        letter-spacing: -.03em;
+        font-weight: 500;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        margin-bottom: 2rem;
+    }
+    .page-outline { margin-bottom: 3rem; }
+    .page-outline .eyebrow { display: none; margin-bottom: .75rem; }
+}
 
-        ul {
-            overflow: hidden;
-            max-height: 0;
-            transition: max-height .45s ease;
-
-            li {
-                a {
-                    position: relative;
-                    padding-left: 1em;
-                    font-weight: 400;
-                    line-height: 1.25;
-                }
-
-                &.active a::before {
-                    content: "";
-                    position: absolute;
-                    top: .25em; left: 0;
-                    width: .5rem; height: .5rem;
-                    background: url(/img/icons/active_marker.min.svg) no-repeat center;
-                }
-            }
+@media (min-width: 48rem) {
+    .docs-grid h1 { font-size: 2.5rem; line-height: 1.1; }
+}
+@media (max-width: 63.999rem) {
+    .docs-grid #guide-menu.is-open {
+        display: flex;
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 10;
+        .search-box { display: none; }
+        .guide-scroll { padding-inline: var(--gutter); }
+        .sidebar-ad { display: none; }
+    }
+    body:has(#guide-menu.is-open) { overflow: hidden; }
+}
+@media (min-width: 64rem) {
+    .docs-grid {
+        grid-template-columns: var(--rail) minmax(0, 1fr);
+        #guide-menu {
+            display: flex;
+            position: sticky;
+            top: var(--header);
+            border-right: 1px solid var(--line);
         }
-
-        .sub--on {
-            &> h2 {
-                margin-bottom: 1em;
-            }
-
-            ul {
-                max-height: none;
-            }
+        main { padding: 3.5rem 3.5rem 6rem; }
+    }
+}
+@media (min-width: 80rem) {
+    .docs-screen { --rail: 16.5rem; }
+    .docs-grid {
+        main {
+            grid-template-columns: minmax(0, 1fr) var(--rail);
+            grid-template-rows: auto 1fr;
+            padding-inline: 0;
+        }
+        .guide-title, .guide-copy {
+            grid-column: 1;
+            width: min(var(--measure), 100% - 7rem);
+            margin-inline: auto;
+        }
+        .page-outline {
+            grid-area: 1 / 2 / 3;
+            position: sticky;
+            top: calc(var(--header) + 3.5rem);
+            align-self: start;
+            max-height: calc(100dvh - var(--header) - 3.5rem);
+            padding: 0 2rem 4rem;
+            margin: 0;
+            font-size: .8125rem;
+            .eyebrow { display: block; }
+            a.nested { padding-left: 1.5rem; }
         }
     }
+}
+@media (min-width: 96rem) {
+    .docs-screen { --rail: 18rem; }
 }

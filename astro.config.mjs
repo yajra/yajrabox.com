@@ -36,7 +36,7 @@ export default defineConfig({
     }],
     markdown: {
         shikiConfig: {
-            theme: 'material-theme-palenight',
+            theme: 'css-variables',
             langAlias: { env: 'dotenv', postcss: 'css' },
         },
     },

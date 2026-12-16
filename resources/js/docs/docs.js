@@ -1,3 +1,47 @@
+const masthead = document.querySelector('.masthead');
+const sidebar = document.querySelector('.guide-scroll');
+const currentPage = sidebar.querySelector('a[aria-current="page"]');
+
+// Scroll the relevant panel only. scrollIntoView would move the article as well.
+function revealLink(panel, link) {
+    if (!link.getClientRects().length || panel.scrollHeight <= panel.clientHeight) return;
+    const bounds = panel.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    if (item.top < bounds.top || item.bottom > Math.min(bounds.bottom, innerHeight)) {
+        panel.scrollTop += item.top - bounds.top - panel.clientHeight / 2;
+    }
+}
+
+if (currentPage) {
+    // A mobile sidebar has no dimensions until its menu opens.
+    new ResizeObserver(() => revealLink(sidebar, currentPage)).observe(sidebar);
+}
+
+const outline = document.querySelector('.page-outline');
+const sections = Array.from(document.querySelectorAll('.page-outline a'), link => ({
+    link,
+    heading: document.getElementById(decodeURIComponent(link.hash.slice(1))),
+})).filter(section => section.heading);
+
+if (sections.length) {
+    let active;
+    const markSection = () => {
+        const top = masthead.getBoundingClientRect().bottom + 32;
+        const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+        const current = end ? sections.at(-1) : sections.findLast(section => section.heading.getBoundingClientRect().top <= top);
+        if (current === active) return;
+        active?.link.removeAttribute('aria-current');
+        if (current) {
+            current.link.setAttribute('aria-current', 'location');
+            revealLink(outline, current.link);
+        }
+        active = current;
+    };
+    document.addEventListener('scroll', markSection, { passive: true });
+    window.addEventListener('resize', markSection);
+    markSection();
+}
+
 highlightSupportPolicyTable();
 
 function highlightSupportPolicyTable() {

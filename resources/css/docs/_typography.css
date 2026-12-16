@@ -1,201 +1,76 @@
-.docs_main {
-    h1, h2, h3, h4, h5, h6 {
-        font-weight: 500;
-        margin-bottom: 0.75em;
-    }
+.guide-copy {
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.75rem;
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
 
-    h2, h3 {
-        margin-top:  2em;
-    }
-
-    h4 {
-        margin-top:  1.5em;
-    }
-
-    h1 {
-        font-size: 2em;
-        letter-spacing: -1px;
-        line-height: 1.125em;
-        margin-bottom: .65em;
-
-        @media (min-width: 768px) {
-            font-size: 2.5em;
-        }
-
-        @media (min-width: 1024px) {
-            font-size: 3em;
-        }
-
-        @media (min-width: 1280px) {
-            font-size: 3.5em;
-        }
-
-        @media (min-width: 1536px) {
-            font-size: 4em;
-        }
-    }
-
+    :is(h2, h3, h4, h5, h6, strong) { font-weight: 500; color: var(--ink); }
+    :is(h2, h3, h4, h5, h6, [name]) { scroll-margin-top: calc(var(--header) + 1.5rem); }
     h2 {
-        font-size: 1.75em;
-        font-weight: 400;
-        letter-spacing: -.5px;
-        line-height: 1.125em;
-
-        @media (min-width: 768px) {
-            font-size: 2.25em;
-        }
-
-        @media (min-width: 1024px) {
-            font-size: 3em;
-        }
+        margin: 3.5rem 0 1.25rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--rule);
+        font-size: 1.5rem;
+        line-height: 2rem;
+        letter-spacing: -.02em;
     }
-
-    h3 {
-        font-size: 1.25em;
-        font-weight: 500;
-        line-height: 1.25em;
-        letter-spacing: -.33px;
-
-        @media (min-width: 640px) {
-            font-size: 1.75em;
-        }
-
-        @media (min-width: 768px) {
-            font-size: 2em;
-        }
+    h3 { margin: 2.5rem 0 .75rem; font-size: 1.125rem; letter-spacing: -.015em; }
+    h4 { margin: 2rem 0 .5rem; }
+    h5, h6 { margin-top: 1.5rem; font-size: .875rem; }
+    hr { border-color: var(--rule); margin-block: 2rem; }
+    /* Some editions include a hand-written outline and rules between headings. */
+    article > ul:first-child:has(> li > a[href^="#"]), hr:has(+ h2) { display: none; }
+    article > h2:first-of-type { margin-top: 2rem; padding-top: 0; border: 0; }
+    article > :first-child, article > h2:first-child, h2 + h3 { margin-top: 0; }
+    :is(h2, h3, h4) a { position: relative; }
+    :is(h2, h3, h4) a:is(:hover, :focus-visible)::before {
+        content: '#';
+        color: var(--accent);
+        position: absolute;
+        right: calc(100% + .25em);
     }
-
-    h4 {
-        font-size: 1em;
-        font-weight: 400;
-        letter-spacing: -.25px;
-
-        @media (min-width: 640px) {
-            font-size: 1.5em;
-        }
+    p, ul, ol { margin-block: 1.25rem; }
+    ul, ol { padding-left: 1.5rem; }
+    ul { list-style: disc; }
+    ol { list-style: decimal; }
+    li { margin-bottom: .5rem; }
+    li::marker { color: var(--muted); }
+    :is(p, li, td, blockquote) a, .edit-link {
+        color: var(--link);
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+        text-underline-offset: .2em;
     }
-
-    h5 {
-        font-size: .95em;
-        font-weight: 700;
-        line-height: 1.666em;
-        color: theme('colors.gray.700');
-
-        @media (min-width: 640px) {
-            font-size: 1.125em;
-        }
+    :is(p, li, td, blockquote) a:hover, .edit-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+    .edit-link { display: block; margin-top: 3.5rem; font-size: .875rem; text-align: right; }
+    .grid p { margin: 0; }
+    .grid strong { display: block; }
+    .table-scroll { margin-block: 2rem; overflow-x: auto; }
+    table { width: 100%; font-size: .875rem; line-height: 1.5rem; text-align: left; }
+    thead { border-bottom: 1px solid var(--rule); }
+    tr:not(:last-child) { border-bottom: 1px solid var(--line); }
+    th, td { padding: .75rem 1rem .75rem 0; overflow-wrap: normal; }
+    th:last-child, td:last-child { padding-right: 0; }
+    blockquote, .edition-note {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin-block: 2rem;
+        padding: 1rem 1.25rem;
+        border-left: 2px solid var(--coral);
+        background: var(--bar);
     }
-
-    h6 {
-        font-size: .875em;
-        font-weight: 500;
-        color: theme('colors.gray.600');
-    }
-
-    a {
-        position: relative;
-        text-decoration: none;
-        transition: all .3s ease;
-
-        &.learn_more {
-            color: theme('colors.red.600');
-            font-weight: 500;
-
-            span {
-                display: inline-block;
-                transition: transform .3s ease;
-            }
-
-            &:hover {
-                span {
-                    transform: translateX(.5em);
-                }
-            }
-        }
-    }
-
-    p {
-        font-size: 1em;
-        line-height: 1.666em;
-        color: theme('colors.gray.700');
-
-        strong {
-            font-weight: 500;
-        }
-
-        &.small {
-            font-size: .75em;
-            line-height: 1.714em;
-        }
-
-        @media (min-width: 768px) {
-            font-size: 1.125em;
-
-            &.small {
-                font-size: .875em;
-            }
-        }
-    }
-
-    p + pre {
-        margin-top:  0;
-    }
-
-    p, ul, ol, pre {
-        margin-bottom: 1.5em;
-
-        a {
-            color: theme('colors.red.600');
-            text-decoration: underline;
-            word-break: break-word;
-
-            &:hover {
-                color: theme('colors.red.800');
-            }
-        }
-    }
-
-    q, blockquote p {
-        quotes: "“" "”" "‘" "’";
-    }
-
-    @media (min-width: 640px) {
-        blockquote {
-            margin-left: 0;
-            margin-right: 0;
-        }
-    }
-
-    span.small_text {
-        display: block;
-        font-size: .625em;
-        line-height: 1.4em;
-        color: theme('colors.gray.700');
-    }
-
-    span.label, label {
-        display: block;
-        font-size: .625em;
-        line-height: 1.4em;
-        text-transform: uppercase;
-        opacity: .4;
-        margin-bottom: .875em;
-        letter-spacing: 2.5px;
-    }
-
-    code {
-        font-size: .875em;
-        font-family: theme('fontFamily.mono');
-        line-height: 1.714em;
-        color: theme('colors.gray.900');
-    }
-
-    :not(pre) > code {
-        background: theme('colors.gray.50');
-        color: theme('colors.red.800');
-        padding: 0 .25em;
-    }
+    blockquote p { margin: 0; }
+    .callout { align-items: center; flex-wrap: nowrap; gap: 1rem; }
+    .callout > img { flex: none; height: 1.125rem; width: 1rem; }
+    .edition-note { margin-top: 0; }
+    [data-ad-placement="article"]:has(ins) { margin-bottom: 2rem; }
+    .support-policy-highlight { color: black; }
 }
+
+html:not(.dark) .callout > img { filter: brightness(.35); }
 
 .list-custom li {
     position: relative;

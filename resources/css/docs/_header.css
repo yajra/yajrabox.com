@@ -1,0 +1,125 @@
+.masthead {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    color: var(--ink);
+    font-weight: 500;
+
+    .topbar, .editions {
+        display: flex;
+        align-items: center;
+        padding-inline: var(--gutter);
+        border-bottom: 1px solid var(--line);
+    }
+    .topbar { height: var(--toolbar); gap: .5rem; background: var(--bar); }
+    .brand { width: 7.625rem; margin-right: auto; flex: none; }
+    #site-links {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 1.5rem;
+        color: var(--copy);
+    }
+    #site-links a:is(:hover, [aria-current]) { color: var(--ink); }
+    .theme-switcher { margin-left: auto; margin-right: -1rem; }
+    .theme-switcher button { width: 2rem; height: 2rem; color: var(--copy); display: none; }
+    .theme-switcher svg { width: 1.125rem; height: 1.125rem; margin: auto; }
+    .site-toggle, .mobile-only { display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; }
+    .site-toggle { margin-right: -.5rem; }
+    button:hover, button[aria-expanded="true"], summary:hover, details[open] summary { background: var(--hover); }
+    .sponsor {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        height: 2rem;
+        padding-inline: .75rem;
+        color: var(--paper);
+        background: var(--ink);
+    }
+    #site-links .sponsor:hover { color: var(--paper); background: var(--accent); }
+    .editions {
+        gap: .5rem;
+        height: var(--selector);
+        background: var(--paper);
+        button {
+            gap: .375rem;
+            width: auto;
+            padding-inline: .5rem;
+            margin-left: -.5rem;
+        }
+    }
+    .editions::after { content: ""; flex: none; width: 1px; height: 1rem; background: var(--rule); order: 1; }
+    details { position: relative; min-width: 0; order: 2; }
+    details:last-child { font: .75rem/1.25rem var(--mono); margin-left: auto; margin-right: -.5rem; flex: none; }
+    summary { height: 2rem; padding-inline: .5rem; gap: .375rem; }
+    summary > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    details:last-child .options { right: 0; }
+}
+
+:is(.editions, .project-docs) {
+    details[open] summary::after { transform: rotate(225deg); }
+    .options {
+        position: absolute;
+        z-index: 2;
+        top: calc(100% + .375rem);
+        min-width: 100%;
+        width: max-content;
+        max-height: 60dvh;
+        overflow-y: auto;
+        padding: .25rem;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            padding: .25rem .625rem;
+        }
+        a:hover { background: var(--hover); }
+        a[aria-current]::after { content: '✓'; color: var(--accent); }
+    }
+}
+
+@media (max-width: 47.999rem) {
+    .masthead {
+        .brand { width: 6.625rem; }
+        #site-links {
+            display: none;
+            position: absolute;
+            inset: var(--toolbar) 0 auto;
+            z-index: 1;
+            padding: 1rem var(--gutter);
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+            gap: .5rem;
+            flex-wrap: wrap;
+            a:not(.sponsor) { width: 100%; padding-block: .5rem; }
+            .theme-switcher { margin: 0 auto 0 0; }
+        }
+        #site-links.is-open { display: flex; }
+    }
+}
+@media (max-width: 24rem) {
+    .masthead .editions { gap: .25rem; }
+    .masthead .package-prefix { display: none; }
+}
+@media (min-width: 48rem) {
+    .masthead {
+        .topbar { gap: 2rem; }
+        .site-toggle { display: none; }
+        .brand { margin-right: 0; }
+    }
+}
+@media (min-width: 64rem) {
+    .masthead {
+        .mobile-only { display: none; }
+        details:first-of-type { order: 0; margin-left: -.5rem; }
+        details:last-child { margin: 0; }
+        details:last-child .options { right: auto; }
+    }
+}
+
+html[color-theme="dark"] .theme-switcher .moon,
+html[color-theme="light"] .theme-switcher .sun,
+html[color-theme="system"] .theme-switcher .system { display: block; }

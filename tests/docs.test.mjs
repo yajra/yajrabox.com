@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { readEditions, readPage } from '../src/lib/editions.mjs';
 import { editions, packages, versionLabel } from '../src/config/docs.mjs';
 import {
-    formatHtml, indexData, indexVersions, navigation, pageMetadata, prepareMarkdown, replaceLinks,
+    articleParts, formatHtml, guideVersions, indexData, indexVersions, navigation, pageMetadata, prepareMarkdown, replaceLinks,
 } from '../src/lib/documentation.mjs';
 import { projectLinks, projectTitle } from '../src/lib/projects.mjs';
 import projects from '../src/config/projects.json' with { type: 'json' };
@@ -38,6 +38,34 @@ test('versions include the existing OCI8 label and next-major index alias', () =
     assert.equal(page.title, 'Installation');
     assert.equal(page.sections.requirements.title, 'Requirements');
     assert(page.description);
+});
+
+test('the version menu keeps the requested guide only where it exists', () => {
+    const pkg = 'laravel-oci8';
+    const ids = new Set(['laravel-oci8/13.0/sequence', 'laravel-oci8/master/sequence', 'laravel-acl/12.0/sequence']);
+    const options = guideVersions(pkg, 'sequence', ids);
+    assert.deepEqual(options.map(option => option.version), packages[pkg].versions);
+    assert.equal(options.find(option => option.version === '13.0').href, '/docs/laravel-oci8/13.0/sequence');
+    assert.equal(options.find(option => option.version === 'master').href, '/docs/laravel-oci8/master/sequence');
+    assert.equal(options.find(option => option.version === '12.0').href, '/docs/laravel-oci8/12.0/installation');
+});
+
+test('article outlines use final heading IDs and preserve the formatted content', () => {
+    const html = formatHtml('<h1 id="title">Guide</h1><p>Intro</p><a name="v7"></a>\n<h2 id="v70">v7.0</h2>'
+        + '<h3 id="usage">Using <code>get()</code> &amp; <em>set()</em></h3><h4 id="extra">Details</h4>', '/docs/pkg/9.0');
+    const { heading, body, sections } = articleParts(html);
+    assert.equal(heading, '<h1>Guide</h1>');
+    assert.equal(heading + body, html);
+    assert.deepEqual(sections, [
+        { level: '2', id: 'v7', label: 'v7.0' },
+        { level: '3', id: 'usage', label: 'Using get() &amp; set()' },
+    ]);
+    assert.deepEqual(articleParts('<p>Standalone</p>'), {
+        heading: undefined, body: '<p>Standalone</p>', sections: [],
+    });
+    const legacy = articleParts(formatHtml('<h1 id="one">One</h1><h1 id="two">Two</h1>', '/docs/pkg/9.0'));
+    assert.equal(legacy.body, '<h2 id="two">Two</h2>');
+    assert.deepEqual(legacy.sections, [{ level: '2', id: 'two', label: 'Two' }]);
 });
 
 test('frontmatter and named headings retain the public JSON contract', () => {

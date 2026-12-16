@@ -2,65 +2,70 @@
 import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
 import { packages } from '../config/docs.mjs';
+import { articleParts, type guideVersions } from '../lib/documentation.mjs';
 import BaseLayout from './BaseLayout.astro';
 import AdSenseUnit from '../components/AdSenseUnit.astro';
+import Header from '../components/Header.astro';
 import DocsSidebar from '../components/DocsSidebar.astro';
-import VersionSelector from '../components/VersionSelector.astro';
-import ThemeSwitcher from '../components/ThemeSwitcher.astro';
-import ThemeInit from '../components/ThemeInit.astro';
-import SearchButton from '../components/SearchButton.astro';
 import SearchModal from '../components/SearchModal.astro';
 
-interface Props { entry: CollectionEntry<'docs'> }
-const { entry } = Astro.props;
+interface Props {
+    entry: CollectionEntry<'docs'>;
+    versions: ReturnType<typeof guideVersions>;
+}
+const { entry, versions } = Astro.props;
 const { version, page, title, description } = entry.data;
 const pkg = entry.data.pkg as keyof typeof packages;
 const config = packages[pkg];
 const base = `/docs/${pkg}/${version}`;
 const current = `${base}/${page}`;
 const index = await getEntry('docs', `${pkg}/${version}/documentation`);
-if (!index?.data.groups?.length) throw new Error(`No sidebar for ${base}`);
+const groups = index?.data.groups;
+if (!groups?.length) throw new Error(`No sidebar for ${base}`);
+const active = groups.find(group => group.links.some(link => link.href.split('#')[0] === current));
 const upcoming = version === 'master' || Number(version) > Number(config.current);
+const { heading, body, sections } = articleParts(entry.rendered!.html);
+const pageTitle = !heading && title === 'YajraBox' ? page[0].toUpperCase() + page.slice(1).replaceAll('-', ' ') : title;
 ---
-<BaseLayout title={`${title} - ${config.title}`} {description} docs canonical={current}>
-    <ThemeInit slot="head" />
-    <a id="skip-to-content-link" href="#main-content" class="absolute bg-gray-100 px-4 py-2 top-3 left-3 text-gray-700 shadow-xl">Skip to content</a>
-    <div class="relative lg:flex lg:items-start" id="docsScreen">
-        <DocsSidebar title={config.title} groups={index.data.groups} {current} />
-        <main class="flex-1 min-w-0" id="main-content" tabindex="-1">
-            <div class="max-w-screen-lg px-8 sm:px-16 lg:px-24">
-                <div class="flex flex-col items-end border-b border-gray-200 dark:border-dark-500 py-1 lg:mt-8 lg:flex-row-reverse">
-                    <div class="hidden lg:block ml-8"><ThemeSwitcher /></div>
-                    <VersionSelector {pkg} {version} {page} />
-                    <SearchButton />
-                </div>
-                <section class="docs_main mt-8 md:mt-16 mb-10">
+<BaseLayout title={`${pageTitle} - ${config.title}`} {description} docs canonical={current}>
+    <div id="docsScreen" class="docs-screen"
+        x-on:toggle-search-modal.window="navIsOpen = false" x-on:resize.window="if (innerWidth >= 1024) navIsOpen = false">
+        <Header docs={{ pkg, version, versions }} />
+        <div class="docs-grid">
+            <DocsSidebar {groups} {active} {current} />
+            <main id="main-content" class="docs_main" tabindex="-1" x-bind:inert="navIsOpen">
+                <header class="guide-title">
+                    <p class="eyebrow">{active?.title ?? config.title}</p>
+                    {heading ? <Fragment set:html={heading} /> : <h1>{pageTitle}</h1>}
+                </header>
+                {sections.length > 0 && (
+                    <nav class="page-outline" aria-label="On this page">
+                        <p class="eyebrow">On this page</p>
+                        <div class="guide-links">
+                            {sections.map(({ level, id, label }) => (
+                                <a href={`#${id}`} class:list={{ nested: level === '3' }} set:html={label} />
+                            ))}
+                        </div>
+                    </nav>
+                )}
+                <div class="guide-copy">
                     {version !== config.current && (
-                        <blockquote class="callout">
-                            <div class="bg-orange-600"><img src="/img/callouts/exclamation.min.svg" alt="" /></div>
-                            {upcoming ? (
-                                <p><strong>WARNING</strong> You're browsing the documentation for an upcoming version of <strong>{config.title}</strong>. The documentation and features of this release are subject to change.</p>
-                            ) : (
-                                <p><strong>WARNING</strong> You're browsing the documentation for an old version of <strong>{config.title}</strong>. Consider upgrading your project to <a href={`/docs/${pkg}/${config.current}`}>{pkg} {config.current}</a>.</p>
-                            )}
-                        </blockquote>
+                        <p class="edition-note">
+                            {upcoming ? 'This version is in development and may change.' : 'This is an older version.'}
+                            <a href={versions.find(item => item.version === config.current)?.href}>View {config.title} {config.current}</a>
+                        </p>
                     )}
-                    <div class="block mb-10"><AdSenseUnit placement="article" /></div>
-                    <Fragment set:html={entry.rendered!.html} />
-                    <div class="flex justify-end">
-                        <a href={`https://github.com/yajra/${pkg}-docs/edit/${version}/${page}.md`}
-                            target="_blank" rel="noopener" class="flex items-center text-sm font-medium text-red-600 mt-10">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4" />
-                            </svg>
-                            <span class="ml-2">Edit this page on GitHub</span>
-                        </a>
-                    </div>
-                </section>
-            </div>
-        </main>
+                    <AdSenseUnit placement="article" />
+                    <article set:html={body} />
+                    <a class="edit-link" href={`https://github.com/yajra/${pkg}-docs/edit/${version}/${page}.md`}
+                        target="_blank" rel="noopener">
+                        Edit this page on GitHub <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </main>
+        </div>
+        <SearchModal {version} packageTitle={config.title} />
     </div>
-    <SearchModal {version} packageTitle={config.title} />
     <script>
         import '../../resources/js/docs/clipboard.js';
         import '../../resources/js/docs/docs.js';

@@ -3,6 +3,7 @@ import '../../resources/css/docs.css';
 import AdSenseScript from '../components/AdSenseScript.astro';
 import Footer from '../components/Footer.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import ThemeInit from '../components/ThemeInit.astro';
 import { production } from '../config/site.mjs';
 
 interface Props {
@@ -47,9 +48,10 @@ const image = new URL('/img/og-image.jpg', Astro.site);
         <meta name="color-scheme" content="light" />
         <link rel="stylesheet" href="https://use.typekit.net/ins2wgm.css" />
         {docs && <AdSenseScript />}
-        <slot name="head" />
+        <ThemeInit />
     </head>
-    <body class="h-full antialiased font-sans text-gray-900 dark:bg-dark-700 dark:text-gray-300" x-data="{ navIsOpen: false }">
+    <body class="site antialiased font-sans" x-data="{ navIsOpen: false }">
+        <a id="skip-to-content-link" href="#main-content">Skip to content</a>
         <slot />
         <Footer />
         <GoogleAnalytics />

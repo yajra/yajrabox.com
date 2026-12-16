@@ -10,8 +10,8 @@ const editions = readEditions();
 const projects = await projectData;
 ---
 <BaseLayout title="Welcome" canonical="/">
-    <div class="absolute top-0 w-full"><Header /></div>
-    <main class="relative overflow-hidden py-24 lg:pt-48">
+    <div class="absolute top-0 w-full"><Header projects /></div>
+    <main id="main-content" tabindex="-1" class="relative overflow-hidden py-24 lg:pt-48">
         <div class="max-w-screen-xl mx-auto px-5">
             <h1 class="text-4xl font-bold max-w-4xl mx-auto text-center md:text-5xl">Open Source Projects</h1>
             <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">

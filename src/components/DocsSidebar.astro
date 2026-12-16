@@ -1,48 +1,32 @@
 ---
-import type { ComponentProps } from 'astro/types';
-import Navigation from './Navigation.astro';
-import ThemeSwitcher from './ThemeSwitcher.astro';
-import GitHubSponsor from './GitHubSponsor.astro';
+import type { CollectionEntry } from 'astro:content';
 import AdSenseUnit from './AdSenseUnit.astro';
-type Props = ComponentProps<typeof Navigation> & { title: string };
-const { title, groups, current } = Astro.props;
+import SearchButton from './SearchButton.astro';
+
+type Groups = NonNullable<CollectionEntry<'docs'>['data']['groups']>;
+interface Props {
+    groups: Groups;
+    active?: Groups[number];
+    current: string;
+}
+const { groups, active, current } = Astro.props;
 ---
-<aside class="hidden dark:text-gray-200 dark:from-dark-900 dark:to-dark-700 top-0 h-screen bg-gradient-to-b from-gray-100 to-white lg:sticky lg:w-80 lg:shrink-0 lg:flex lg:flex-col lg:items-end 2xl:max-w-lg 2xl:w-full">
-    <div class="flex flex-col min-h-0 w-80">
-        <a href="/" class="flex items-center py-8 px-8 xl:px-16">
-            <img src="/img/logo.min.svg" alt="YajraBox" class="mr-2" width="114" height="29" />
-            <span class="font-bold">{title}</span>
-        </a>
-        <div class="overflow-y-auto px-8 xl:px-16">
-            <GitHubSponsor />
-            <nav id="indexed-nav" aria-label="Documentation" class="mt-4">
-                <Navigation {groups} {current} />
-            </nav>
-            <AdSenseUnit placement="sidebar" />
-        </div>
+<aside id="guide-menu" x-bind:class="{ 'is-open': navIsOpen }">
+    <div class="search-box"><SearchButton /></div>
+    <div class="guide-scroll">
+        <nav class="docs_sidebar" aria-label="Documentation" id="indexed-nav"
+            x-on:click="if ($event.target.closest('a')) navIsOpen = false">
+            {groups.map(group => group.label ? <p class="eyebrow">{group.title}</p> : (
+                <details name="chapter" open={group === active}>
+                    <summary>{group.title}</summary>
+                    <div class="guide-links">
+                        {group.links.map(({ href, title }) => (
+                            <a href={href} aria-current={href === current ? 'page' : undefined}>{title}</a>
+                        ))}
+                    </div>
+                </details>
+            ))}
+        </nav>
+        <div class="sidebar-ad"><AdSenseUnit placement="sidebar" /></div>
     </div>
 </aside>
-<header class="lg:hidden relative z-20" x-on:keydown.window.escape="navIsOpen = false" x-on:click.outside="navIsOpen = false">
-    <div class="mx-auto px-8 sm:px-16 py-10 flex items-center justify-between">
-        <a href="/" class="flex items-center min-w-0">
-            <img width="50" height="50" src="/img/logomark.min.svg" alt="YajraBox" />
-            <img class="hidden ml-5 sm:block" height="29" width="114" src="/img/logotype.min.svg" alt="" />
-            <span class="font-bold ml-3 sm:ml-5 text-lg min-[375px]:text-2xl">{title}</span>
-        </a>
-        <div class="flex items-center justify-end shrink-0">
-            <ThemeSwitcher />
-            <button class="ml-2 w-10 h-10 p-2 text-red-600" aria-label="Menu" x-bind:aria-expanded="navIsOpen"
-                x-on:click="navIsOpen = !navIsOpen">
-                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path x-show="!navIsOpen" d="M3 6h18M3 12h18M3 18h18"></path>
-                    <path x-show="navIsOpen" x-cloak d="M6 6l12 12M18 6L6 18"></path>
-                </svg>
-            </button>
-        </div>
-    </div>
-    <nav x-show="navIsOpen" x-cloak x-transition.opacity aria-label="Mobile documentation"
-        x-on:click="if ($event.target.closest('a')) navIsOpen = false"
-        class="absolute w-full shadow-sm z-10 p-8 bg-white dark:bg-dark-700">
-        <Navigation {groups} {current} />
-    </nav>
-</header>
