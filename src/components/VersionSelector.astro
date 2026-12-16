@@ -1,0 +1,19 @@
+---
+import { packages, versionLabel } from '../config/docs.mjs';
+interface Props { pkg: keyof typeof packages; version: string; page: string }
+const { pkg, version, page } = Astro.props;
+---
+<div class="w-full lg:w-40 lg:pl-12">
+    <label class="text-gray-600 dark:text-gray-400 text-xs tracking-widest uppercase" for="version-switcher">Version</label>
+    <div class="relative w-full">
+        <select id="version-switcher" aria-label="Laravel version"
+            class="appearance-none w-full px-0 py-1 tracking-wide cursor-pointer bg-transparent"
+            x-on:change="window.location.assign($event.target.value)">
+            {packages[pkg].versions.map(key => (
+                <option selected={version === key} value={`/docs/${pkg}/${key}/${page}`}>{versionLabel(key)}</option>
+            ))}
+        </select>
+        <img class="absolute top-2.5 right-0 w-2.5 h-2.5 pointer-events-none dark:hidden" src="/img/icons/drop_arrow.min.svg" alt="" />
+        <img class="absolute top-2.5 right-0 w-2.5 h-2.5 pointer-events-none hidden dark:block" src="/img/icons/drop_arrow.dark.min.svg" alt="" />
+    </div>
+</div>

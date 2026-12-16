@@ -1,0 +1,17 @@
+<script is:inline>
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    function setTheme(mode) {
+        try { localStorage.theme = mode; } catch {}
+        const dark = mode === 'dark' || (mode === 'system' && scheme.matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.setAttribute('color-theme', mode);
+        document.querySelector('meta[name="color-scheme"]').content = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#171923' : '#ffffff';
+    }
+    let initialTheme = 'system';
+    try { initialTheme = localStorage.theme || initialTheme; } catch {}
+    setTheme(initialTheme);
+    scheme.addEventListener('change', () => {
+        if (document.documentElement.getAttribute('color-theme') === 'system') setTheme('system');
+    });
+</script>

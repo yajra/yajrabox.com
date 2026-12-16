@@ -177,3 +177,23 @@
         }
     }
 }
+
+.docs_main blockquote.callout {
+    @apply mb-10 max-w-2xl mx-auto px-4 py-8 shadow-lg sm:flex sm:items-center gap-4;
+}
+
+.docs_main blockquote.callout > div:first-child {
+    @apply w-20 h-20 mb-6 flex items-center justify-center shrink-0 sm:mb-0;
+}
+
+.docs_main blockquote.callout img {
+    @apply opacity-75;
+}
+
+.docs_main .table-scroll {
+    overflow-x: auto;
+}
+
+.docs_main :is(p, li) {
+    overflow-wrap: anywhere;
+}

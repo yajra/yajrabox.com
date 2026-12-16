@@ -1,0 +1,107 @@
+---
+interface Props { version: string; packageTitle: string }
+const { version, packageTitle } = Astro.props;
+const appId = import.meta.env.PUBLIC_ALGOLIA_APP_ID || import.meta.env.ALGOLIA_ID;
+const searchKey = import.meta.env.PUBLIC_ALGOLIA_SEARCH_KEY || import.meta.env.ALGOLIA_SEARCH_KEY;
+---
+<div
+        data-app-id={appId} data-search-key={searchKey}
+        data-version={version} data-package-title={packageTitle}
+        x-data="searchComponent"
+        x-on:toggle-search-modal.window="open = !open"
+        x-on:keydown.window.escape="close"
+        x-on:keydown.window="handleKeydown"
+        x-on:keydown.escape.prevent.stop="close"
+        x-show="open"
+        x-cloak
+        x-trap.noscroll.inert="open"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search documentation"
+        class="fixed inset-0 z-50 text-gray-400 overflow-y-auto"
+>
+    <div x-show="open" x-transition.opacity class="fixed inset-0 bg-dark-900 opacity-80"></div>
+
+    <div
+            x-show="open"
+            x-transition
+            x-on:click="close()"
+            class="relative min-h-screen flex items-start justify-center p-4 lg:py-20"
+    >
+        <div
+                x-on:click.stop
+                class="relative max-w-2xl w-full bg-dark-700 pt-8 px-8 pb-16"
+        >
+            <div
+                    class="relative w-full border-b border-gray-600 border-opacity-50 overflow-hidden transition-all duration-500 focus-within:border-gray-600"
+            >
+                <svg class="absolute inset-y-0 left-0 mt-1 w-5 h-5 text-gray-500 pointer-events-none" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input
+                        x-model.debounce.200ms="search"
+                        x-ref="searchInput"
+                        class="flex-1 w-full pl-8 pr-4 py-1 tracking-wide text-gray-400 placeholder-gray-500 bg-transparent focus:outline-none"
+                        placeholder="Search Docs (Press '/')"
+                        aria-label="Search in the documentation"
+                        x-on:keydown.arrow-up.prevent="focusPreviousResult()"
+                        x-on:keydown.arrow-down.prevent="focusNextResult()"
+                >
+            </div>
+
+            <div x-show="error" role="status" class="mt-8 pb-8">Search is temporarily unavailable. Use the documentation menu.</div>
+            <div x-show="search">
+                <div x-show="hits.length" x-cloak class="mt-5 divide-y divide-gray-700 z-30">
+                    <template x-for="(hit, index) in hits" x-bind:key="index">
+                        <div>
+                            <a x-bind:id="'search-result-' + index"
+                               x-bind:href="hit.url"
+                               class="search-result -mx-2 block p-3 text-gray-400 transition-colors duration-200 focus:outline-none focus:bg-dark-800 focus:text-gray-200 hover:text-gray-200"
+                               x-on:keydown.arrow-up.prevent="focusPreviousResult(index)"
+                               x-on:keydown.arrow-down.prevent="focusNextResult(index)"
+                               x-on:click="close()"
+                            >
+                                <template x-for="(level, position) in hit.levels">
+                                    <div class="text-sm" x-bind:class="position === 0 ? 'font-medium' : 'mt-2'">
+                                        <span x-show="position > 0" class="text-red-600"># </span>
+                                        <span x-html="level"></span>
+                                    </div>
+                                </template>
+                            </a>
+                        </div>
+                    </template>
+                </div>
+
+                <div x-show="! hits.length && searching" x-cloak class="mt-8 pb-32">
+                    Searching...
+                </div>
+
+                <div x-show="! hits.length && ! searching && ! error" x-cloak class="mt-8 pb-32">
+                    <div x-text="`We didn't find any result for '${search}'. Sorry!`"></div>
+                </div>
+            </div>
+
+            <div x-show="! search" class="mt-8 pb-32">
+                <p>Enter a search term to find results in the documentation.</p>
+            </div>
+
+            <div class="absolute bottom-0 inset-x-0 border-t border-dark-800 text-gray-400 flex justify-end">
+                <a class="px-4 py-2 inline-block" target="_blank"
+                   href="https://www.algolia.com/?utm_source=yajra&utm_medium=link&utm_campaign=yajra_documentation_search">
+                    <img width="105" src="/img/icons/algolia.dark.min.svg" id="docs_search__algolia_dark"
+                         alt="Algolia">
+                </a>
+            </div>
+        </div>
+
+        <button x-show="open" x-transition.opacity class="absolute top-8 right-8 text-gray-400" x-on:click.prevent="close">
+            <span class="sr-only">Close search</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+</div>

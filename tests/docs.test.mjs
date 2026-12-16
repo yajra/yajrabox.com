@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readEditions, readPage } from '../src/lib/editions.mjs';
+import { editions, packages, versionLabel } from '../src/config/docs.mjs';
+import {
+    formatHtml, indexData, indexVersions, navigation, pageMetadata, prepareMarkdown, replaceLinks,
+} from '../src/lib/documentation.mjs';
+import { projectLinks, projectTitle } from '../src/lib/projects.mjs';
+import projects from '../src/config/projects.json' with { type: 'json' };
+
+test('every configured branch has a landing page and a usable navigation index', () => {
+    const docs = readEditions();
+    assert.equal(docs.length, editions.length);
+    for (const { pkg, version, base, pages } of docs) {
+        assert(packages[pkg].versions.includes(packages[pkg].current));
+        assert(!pages.includes('AGENTS'));
+        assert(pages.includes('installation'));
+        const groups = navigation(replaceLinks(readPage(pkg, version, 'documentation'), pkg, version), base);
+        assert(groups.some(group => group.links.length), base);
+        for (const { links } of groups) {
+            for (const { href } of links) {
+                if (href.startsWith('https://') || href.startsWith('http://')) continue;
+                assert(href.startsWith(base + '/'), href);
+                assert(pages.includes(href.slice(base.length + 1).split('#')[0]), href);
+            }
+        }
+    }
+});
+
+test('versions include the existing OCI8 label and next-major index alias', () => {
+    assert.equal(versionLabel('5.3'), '5.3 - 5.8');
+    assert.equal(versionLabel('master'), 'Master');
+    assert(indexVersions('laravel-datatables').includes('14.0'));
+    assert.deepEqual(indexData('laravel-oci8', '5.3'), []);
+    assert.deepEqual(indexData('laravel-auditable', '13.0'), { pages: [] });
+    const page = indexData('laravel-datatables', '13.0').pages.installation;
+    assert.equal(page.title, 'Installation');
+    assert.equal(page.sections.requirements.title, 'Requirements');
+    assert(page.description);
+});
+
+test('frontmatter and named headings retain the public JSON contract', () => {
+    const source = '---\ntitle: Title\ndescription: "Summary"\n---\n# Heading\n\n<a name="part"></a>\n## Part One';
+    assert.deepEqual(pageMetadata(source), {
+        title: 'Title', description: 'Summary', sections: { part: { title: 'Part One' } },
+    });
+    assert.deepEqual(pageMetadata('# Heading'), { title: 'Heading', description: null, sections: [] });
+});
+
+test('Markdown preserves custom anchors, relative links, GFM and legacy callouts', () => {
+    const text = '---\ntitle: Hello\n---\n[Usage](/docs/{{package}}/{{version}}/usage)\n> [!TIP]\n> Try this\n\n> {note} Check this';
+    const source = prepareMarkdown(text, 'laravel-acl', '9.0');
+    assert(!source.includes('title:'));
+    assert(source.includes('](/docs/laravel-acl/9.0/usage)'));
+    assert(source.includes('> **TIP** Try this'));
+    assert(source.includes('> **NOTE** Check this'));
+    const html = formatHtml('<p><a name="v7"></a></p>\n<h2 id="v70">v7.0</h2><a href="usage">Read</a>', '/docs/pkg/9.0');
+    assert.equal(html, '<h2 id="v7"><a href="#v7">v7.0</a></h2><a href="/docs/pkg/9.0/usage">Read</a>');
+});
+
+test('project links only select available plugin pages', () => {
+    const docs = readEditions();
+    assert.equal(projectTitle('laravel-datatables-html'), 'Laravel DataTables Html');
+    assert.equal(projectLinks('laravel-datatables-html', docs).href, '/docs/laravel-datatables/13.0/html-installation');
+    assert.equal(projectLinks('pdo-via-oci8', docs).href, '/docs/laravel-oci8/13.0');
+    assert.equal(projectLinks('zillow', docs).href, 'https://github.com/yajra/zillow');
+    const paths = new Set(docs.flatMap(({ base, pages }) => [base, ...pages.map(page => base + '/' + page)]));
+    for (const { name } of projects) {
+        for (const { href } of projectLinks(name, docs).versions) assert(paths.has(href), href);
+    }
+});

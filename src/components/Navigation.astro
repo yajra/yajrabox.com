@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+    groups: NonNullable<CollectionEntry<'docs'>['data']['groups']>;
+    current: string;
+}
+const { groups, current } = Astro.props;
+const activeIndex = groups.findIndex(group => group.links.some(link => link.href.split('#')[0] === current));
+---
+<div class="docs_sidebar" x-data={`{ active: ${activeIndex} }`}>
+    {groups.map(({ title, label, links }, i) => label ? (
+        <h3>{title}</h3>
+    ) : (
+        <ul>
+            <li class:list={{ 'sub--on': i === activeIndex }} x-bind:class={`{ 'sub--on': active === ${i} }`}>
+                <h2>
+                    <button class="text-left w-full cursor-pointer" type="button"
+                        x-bind:aria-expanded={`active === ${i}`}
+                        x-on:click={`active = active === ${i} ? -1 : ${i}`}>{title}</button>
+                </h2>
+                <ul x-bind:inert={`active !== ${i}`}>
+                    {links.map(({ title, href }) => (
+                        <li class:list={{ active: href === current }}>
+                            <a href={href} aria-current={href === current ? 'page' : undefined}>{title}</a>
+                        </li>
+                    ))}
+                </ul>
+            </li>
+        </ul>
+    ))}
+</div>

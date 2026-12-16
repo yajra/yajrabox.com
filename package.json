@@ -9,7 +9,8 @@
         "docs:sync": "node scripts/sync-docs.mjs",
         "dev": "node scripts/sync-docs.mjs --build && astro dev",
         "build": "node scripts/sync-docs.mjs --build && astro build",
-        "preview": "astro preview"
+        "preview": "astro preview",
+        "test": "node --test tests/*.test.mjs"
     },
     "dependencies": {
         "@alpinejs/focus": "^3.10.4",

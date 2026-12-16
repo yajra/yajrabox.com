@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import DocsLayout from '../../../../layouts/DocsLayout.astro';
+
+export async function getStaticPaths() {
+    const entries = await getCollection('docs');
+    return entries.flatMap(entry => {
+        const { pkg, version, page } = entry.data;
+        const names = page === 'installation' ? [undefined, page] : [page];
+        return names.map(name => ({
+            params: { package: pkg, version, page: name },
+            props: { entry },
+        }));
+    });
+}
+---
+<DocsLayout entry={Astro.props.entry} />

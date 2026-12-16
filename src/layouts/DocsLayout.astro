@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import { packages } from '../config/docs.mjs';
+import BaseLayout from './BaseLayout.astro';
+import DocsSidebar from '../components/DocsSidebar.astro';
+import VersionSelector from '../components/VersionSelector.astro';
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import ThemeInit from '../components/ThemeInit.astro';
+import SearchButton from '../components/SearchButton.astro';
+import SearchModal from '../components/SearchModal.astro';
+
+interface Props { entry: CollectionEntry<'docs'> }
+const { entry } = Astro.props;
+const { version, page, title, description } = entry.data;
+const pkg = entry.data.pkg as keyof typeof packages;
+const config = packages[pkg];
+const base = `/docs/${pkg}/${version}`;
+const current = `${base}/${page}`;
+const index = await getEntry('docs', `${pkg}/${version}/documentation`);
+if (!index?.data.groups?.length) throw new Error(`No sidebar for ${base}`);
+const upcoming = version === 'master' || Number(version) > Number(config.current);
+---
+<BaseLayout title={`${title} - ${config.title}`} {description} docs canonical={current}>
+    <ThemeInit slot="head" />
+    <a id="skip-to-content-link" href="#main-content" class="absolute bg-gray-100 px-4 py-2 top-3 left-3 text-gray-700 shadow-xl">Skip to content</a>
+    <div class="relative lg:flex lg:items-start" id="docsScreen">
+        <DocsSidebar title={config.title} groups={index.data.groups} {current} />
+        <main class="flex-1 min-w-0" id="main-content" tabindex="-1">
+            <div class="max-w-screen-lg px-8 sm:px-16 lg:px-24">
+                <div class="flex flex-col items-end border-b border-gray-200 dark:border-dark-500 py-1 lg:mt-8 lg:flex-row-reverse">
+                    <div class="hidden lg:block ml-8"><ThemeSwitcher /></div>
+                    <VersionSelector {pkg} {version} {page} />
+                    <SearchButton />
+                </div>
+                <section class="docs_main mt-8 md:mt-16 mb-10">
+                    {version !== config.current && (
+                        <blockquote class="callout">
+                            <div class="bg-orange-600"><img src="/img/callouts/exclamation.min.svg" alt="" /></div>
+                            {upcoming ? (
+                                <p><strong>WARNING</strong> You're browsing the documentation for an upcoming version of <strong>{config.title}</strong>. The documentation and features of this release are subject to change.</p>
+                            ) : (
+                                <p><strong>WARNING</strong> You're browsing the documentation for an old version of <strong>{config.title}</strong>. Consider upgrading your project to <a href={`/docs/${pkg}/${config.current}`}>{pkg} {config.current}</a>.</p>
+                            )}
+                        </blockquote>
+                    )}
+                    <Fragment set:html={entry.rendered!.html} />
+                    <div class="flex justify-end">
+                        <a href={`https://github.com/yajra/${pkg}-docs/edit/${version}/${page}.md`}
+                            target="_blank" rel="noopener" class="flex items-center text-sm font-medium text-red-600 mt-10">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4" />
+                            </svg>
+                            <span class="ml-2">Edit this page on GitHub</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <SearchModal {version} packageTitle={config.title} />
+    <script>
+        import '../../resources/js/docs/clipboard.js';
+        import '../../resources/js/docs/docs.js';
+    </script>
+</BaseLayout>
