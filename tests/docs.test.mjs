@@ -1,3 +1,4 @@
+import { buildRedirects } from '../src/lib/redirects.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readEditions, readPage } from '../src/lib/editions.mjs';
@@ -68,4 +69,14 @@ test('project links only select available plugin pages', () => {
     for (const { name } of projects) {
         for (const { href } of projectLinks(name, docs).versions) assert(paths.has(href), href);
     }
+});
+
+test('shortcut URLs use the configured default and leave versioned routes intact', () => {
+    const rules = buildRedirects(readEditions());
+    assert.deepEqual(rules['/docs'], { status: 302, destination: '/docs/laravel-datatables/13.0' });
+    assert.deepEqual(rules['/docs/pdo-via-oci8'], { status: 302, destination: '/docs/laravel-oci8/13.0' });
+    assert.deepEqual(rules['/docs/laravel-datatables/installation'], {
+        status: 301, destination: '/docs/laravel-datatables/13.0/installation',
+    });
+    for (const { base } of editions) assert(!(base in rules));
 });
