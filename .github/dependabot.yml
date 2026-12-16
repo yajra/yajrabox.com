@@ -5,25 +5,6 @@
 
 version: 2
 updates:
-  - package-ecosystem: "composer"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 4
-    versioning-strategy: increase-if-necessary
-    groups:
-      minor-and-patch:
-        applies-to: security-updates
-        patterns:
-          - "*"
-        update-types:
-          - "patch"
-          - "minor"
-    ignore:
-      - dependency-name: "*"
-        update-types: [ "version-update:semver-major" ]
-
-
   - package-ecosystem: "npm"
     directory: "/"
     schedule:

@@ -1,30 +1,13 @@
+### Summary
 
-### Summary of problem or feature request
+<!-- Describe the problem or feature request. Include the page URL and documentation version. -->
 
-<!-- Please describe your problem/feature request here. -->
+### Steps to reproduce
 
+<!-- Include a minimal example or screenshot and describe what you expected to see. -->
 
-### Code snippet of problem
+### Environment
 
-<!--
-If applicable, please include a copy of your code
-which triggers the suspected bug.
-
-You may use the markdown php code tags to format your paste:
-
-```php
-$params = ['foo'];
-```
--->
-
-### System details
-
-<!--
-Please include these details about your system!
-If they are omitted, the ticket will be deprioritized
-over other users requests/tickets.
--->
-
-- Operating System
-- PHP Version
-- Laravel Version
+- Operating system
+- Browser and version
+- Node.js version (local builds)

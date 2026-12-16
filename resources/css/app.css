@@ -1,7 +1,0 @@
-@import "tailwindcss";
-
-@config "../../tailwind.config.js";
-
-[x-cloak] {
-    display: none;
-}
