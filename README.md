@@ -1,54 +1,73 @@
-## YajraBox Website
+# YajraBox
 
-This is the source of the official [YajraBox website](https://yajrabox.com).
+[YajraBox](https://yajrabox.com) is an Astro static site for the public project directory and versioned package documentation. Tailwind CSS and Alpine.js power the existing interface. The published site needs only the files in `dist/`.
 
-## Local Development
+## Local development
 
-If you want to work on this project on your local machine, you may follow the instructions below. These instructions assume you are serving the site using Laravel Valet out of your `~/Sites` directory:
+Use Git, npm and the Node.js version in `.node-version`. Run these commands from the repository root.
 
-1. Fork this repository
-2. Open your terminal and `cd` to your `~/Sites` folder
-3. Clone your fork into the `~/Sites/yajrabox` folder, by running the following command *with your username placed into the {username} slot*:
-    ```bash
-    git clone git@github.com:{username}/yajrabox.com yajrabox
-    ```
-4. CD into the new directory you just created:
-    ```bash
-    cd yajrabox
-    ```
-5. Run the `setup.sh` bin script, which will take all the steps necessary to prepare your local install:
-    ```bash
-    ./bin/setup.sh
-    ```
-
-### Torchlight Integration
-
-This project relies on Torchlight for syntax highlighting. You will need to create an account at [torchlight.dev](https://torchlight.dev/) and generate a free personal token for use in this project. Once generated, add your token to your .env file:
-
-```ini
-TORCHLIGHT_TOKEN=your-torchlight-token
+```sh
+npm ci
+npm run docs:sync
+npm run dev
 ```
 
-### Github Integration
+The first sync shallow-clones the documentation branches under `resources/docs/<package>/<version>`. A later sync fast-forwards clean checkouts and leaves symlinks alone. A dirty checkout or unexpected branch stops the refresh. Set `DOCS_DIR` to work with a separate checkout directory.
 
-This project relies on Github for the repository statistics. You will need to create an account at [github](https://github.com/) and generate a [personal access token](https://github.com/settings/tokens) for use in this project. Once generated, add your token to your .env file:
+Local development and builds reuse existing files, including unpublished edits. Both commands fetch missing branches automatically. CI and Cloudflare builds refresh every configured branch. Only top-level Markdown pages with lowercase URL slugs are published. Repository instructions and nested examples stay out of the output.
 
-```ini
-GITHUB_TOKEN=your-github-token
+Use `.env.example` as a reference for local settings. Existing installations can still supply `ALGOLIA_ID` and `ALGOLIA_SEARCH_KEY`. Never commit a personal token, an Algolia admin key or a deploy hook URL.
+
+## How the site is built
+
+- [Package configuration](src/config/docs.mjs) lists the source branches and default version for each package. A branch named `13.0` in `yajra/laravel-oci8-docs` supplies `/docs/laravel-oci8/13.0`.
+- [The content loader](src/content.config.ts) reads each guide, expands `{{package}}` and `{{version}}`, and renders Markdown with Shiki. Each branch needs `documentation.md` for the navigation and `installation.md` for the landing page.
+- [Documentation helpers](src/lib/documentation.mjs) preserve named sections, historical links, callouts and the versioned JSON format. Major versions below 9 return an empty array. The next major version's JSON points to the content of `master`.
+- [Project data](src/config/projects.json) determines which GitHub repositories appear on the homepage. Each build refreshes their public statistics. A failed lookup uses the last published `/project-stats.json` and falls back to the checked-in data if needed.
+- [Redirect rules](src/lib/redirects.mjs) serve the same shortcuts in development and on Pages. The build writes `_redirects`, a sitemap index and one sitemap per edition. A top-level `404.html` suggests versions containing a missing guide.
+
+To add a version, publish its docs branch, add it to the package configuration, and update the package's current version when it becomes stable. Review the affected compatibility tests and search index before release.
+
+## Verification
+
+```sh
+npm run lint
+npm test
+npm run build
+npm run preview
 ```
 
-### Syncing Upstream Changes Into Your Fork
+The tests read the synced Markdown files. The build fails on broken internal links, missing JSON indexes, invalid redirect targets, missing advertising markup in production or live advertising in a preview. Astro preview serves static files. Use the development server or a Cloudflare preview for redirect checks.
 
-This [GitHub article](https://help.github.com/en/articles/syncing-a-fork) provides instructions on how to pull the latest changes from this repository into your fork.
+After a build, compare a deployed site to the same documentation revision.
 
-### Updating After Remote Code Changes
-
-If you pull down the upstream changes from this repository into your local repository, you'll want to update your Composer and NPM dependencies, as well as update your documentation branches. For convenience, you may run the `bin/update.sh` script to update these things:
-
-```bash
-./bin/update.sh
+```sh
+npm run check:pages -- https://feat-astro-cloudflare-pages.yajrabox.pages.dev
 ```
 
-### Laravel Docs
+The check requests pages, redirects, JSON, missing paths and `ads.txt`. It reads response bodies without executing advertising scripts. Use the production URL only after cutover.
 
-The document section of this app is based on the [laravel.com](https://github.com/laravel/laravel.com) project.
+## Cloudflare Pages
+
+Use the Git-connected `yajrabox` project for `yajra/yajrabox.com`. Set the production branch to `main`, the build command to `npm run build` and the output directory to `dist`. Enable non-production branches for previews, including `develop`.
+
+| Setting | Purpose |
+| --- | --- |
+| `NODE_VERSION` | Match `.node-version` |
+| `PUBLIC_SITE_URL` | Canonical origin, normally `https://yajrabox.com` |
+| `PUBLIC_ALGOLIA_APP_ID`, `PUBLIC_ALGOLIA_SEARCH_KEY` | Search-only access to the existing `yajrabox` index |
+| `GITHUB_TOKEN` | Optional build-only secret for higher GitHub API limits |
+| `PUBLIC_ADS_ENABLED` | Set to `false` to disable AdSense |
+| `PUBLIC_AD_PREVIEW` | Set to `true` locally to show placeholder boxes |
+| `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_GA_MEASUREMENT_ID` | Public identifiers with [existing defaults](src/config/site.mjs) |
+
+Cloudflare supplies `CF_PAGES` and `CF_PAGES_BRANCH`. Only the production build includes Google scripts, and only the canonical hostname initializes them. The docs article uses slot `6524198363`. Slot `5965792075` appears below desktop navigation. Keep [ads.txt](public/ads.txt) in sync with the publisher. The homepage retains its GitHub Sponsors button and has no manual AdSense slots.
+
+### Publishing and rollback
+
+1. Verify the branch preview, including a version switch, search, clipboard, theme controls and the mobile menu. Record current AdSense performance before changing DNS.
+2. After the Astro revision reaches `main`, enable production builds and verify a successful Pages build from that revision. Check the generated sitemap and `ads.txt` before moving traffic.
+3. Attach the apex domain to Pages and preserve the previous DNS record for rollback. Configure Cloudflare redirect rules for `www` to the apex with path and query intact, and `datatables.yajrabox.com/` to `https://github.com/yajra/laravel-datatables-demo`. The demo host needs a proxied DNS record for its redirect to run.
+4. Use a separate [Pages deploy hook](https://developers.cloudflare.com/pages/configuration/deploy-hooks/) targeting `main` for each of `laravel-datatables-docs`, `laravel-oci8-docs`, `laravel-acl-docs` and `laravel-auditable-docs`. Connect each as a JSON push webhook with SSL verification enabled. GitHub can send a setup ping even when a hook is inactive. Activate the hooks once `main` builds successfully. Verify deliveries and successful rebuilds for all four sources.
+5. Run the production checks. Inspect the browser network panel for one AdSense loader, the responsive units and Analytics without clicking ads. Verify Algolia results and the production crawler. Monitor 404s, failed builds, impressions and page RPM for seven days.
+6. Keep the original origin available during the rollback window. Restore its DNS record for a cutover issue, or roll back a later release in Pages. Retire the old hosting only after confirming that no other services rely on it.
