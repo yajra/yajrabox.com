@@ -70,11 +70,22 @@ Use the Git-connected `yajrabox` project for `yajra/yajrabox.com`. Set the produ
 
 Cloudflare supplies `CF_PAGES` and `CF_PAGES_BRANCH`. Only the production build includes Google scripts, and only the canonical hostname initializes them. The docs article uses slot `6524198363`. Slot `5965792075` appears below desktop navigation. Keep [ads.txt](public/ads.txt) in sync with the publisher. The homepage retains its GitHub Sponsors button and has no manual AdSense slots.
 
+### Redirect hosts
+
+Two small Pages projects handle redirects independently of the main site. This keeps the redirect rules scoped to their respective hostnames. Deploy just the affected directory when its rules change.
+
+```sh
+wrangler pages deploy cloudflare/www --project-name=yajrabox-www --branch=main
+wrangler pages deploy cloudflare/datatables --project-name=yajrabox-datatables --branch=main
+```
+
+The `www` host redirects to the apex with the path and query intact. The DataTables root retains the original temporary redirect to the GitHub demo. The production `check:pages` command tests both hosts.
+
 ### Publishing and rollback
 
 1. Verify the branch preview, including a version switch, search, clipboard, theme controls and the mobile menu. Record current AdSense performance before changing DNS.
 2. After the Astro revision reaches `main`, enable production builds and verify a successful Pages build from that revision. Check the generated sitemap and `ads.txt` before moving traffic.
-3. Attach the apex domain to Pages and preserve the previous DNS record for rollback. Configure Cloudflare redirect rules for `www` to the apex with path and query intact, and `datatables.yajrabox.com/` to `https://github.com/yajra/laravel-datatables-demo`. The demo host needs a proxied DNS record for its redirect to run.
+3. Preserve the previous DNS records for rollback. Attach `yajrabox.com` to `yajrabox`, `www.yajrabox.com` to `yajrabox-www` and `datatables.yajrabox.com` to `yajrabox-datatables`. Verify that each proxied CNAME points to the corresponding Pages project.
 4. Use a separate [Pages deploy hook](https://developers.cloudflare.com/pages/configuration/deploy-hooks/) targeting `main` for each of `laravel-datatables-docs`, `laravel-oci8-docs`, `laravel-acl-docs` and `laravel-auditable-docs`. Connect each as a JSON push webhook with SSL verification enabled. GitHub can send a setup ping even when a hook is inactive. Activate the hooks once `main` builds successfully. Verify deliveries and successful rebuilds for all four sources.
 5. Run the production checks. Inspect the browser network panel for one AdSense loader, the responsive units and Analytics without clicking ads. Verify Algolia results and the production crawler. Monitor 404s, failed builds, impressions and page RPM for seven days.
 6. Keep the original origin available during the rollback window. Restore its DNS record for a cutover issue, or roll back a later release in Pages. Retire the old hosting only after confirming that no other services rely on it.

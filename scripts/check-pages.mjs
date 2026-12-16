@@ -33,6 +33,11 @@ for (const rule of readFileSync('dist/_redirects', 'utf8').trim().split('\n')) {
 const example = '/docs/laravel-datatables/' + packages['laravel-datatables'].current;
 check('/docs/laravel-datatables/installation?q=sql', 301, example + '/installation?q=sql');
 for (const path of [example, example + '/installation']) check(path + '/', 308, path);
+if (origin === site) {
+    check('https://www.yajrabox.com/', 301, site + '/');
+    check('https://www.yajrabox.com' + example + '/installation?q=sql', 301, site + example + '/installation?q=sql');
+    check('https://datatables.yajrabox.com/', 302, 'https://github.com/yajra/laravel-datatables-demo');
+}
 
 const queue = [...checks];
 const failures = [];
@@ -40,11 +45,12 @@ async function worker() {
     while (queue.length) {
         const [path, { status, location }] = queue.shift();
         try {
-            const response = await fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(20000) });
+            const url = new URL(path, origin);
+            const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(20000) });
             const data = await response.text();
             assert.equal(response.status, status);
             if (location) {
-                assert.equal(new URL(response.headers.get('location'), origin).href, origin + location);
+                assert.equal(new URL(response.headers.get('location'), url).href, new URL(location, origin).href);
             } else if (path.endsWith('index.json')) {
                 assert.deepEqual(JSON.parse(data), JSON.parse(readFileSync('dist' + path, 'utf8')));
             } else if (path === '/project-stats.json') {
