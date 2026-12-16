@@ -27,20 +27,31 @@ test('production ads and Analytics are opt-in to the Cloudflare main branch', ()
     assert.equal(config({ CF_PAGES: '1', CF_PAGES_BRANCH: 'main', PUBLIC_ADS_ENABLED: 'false' }).ads.enabled, false);
 });
 
-test('GitHub refreshes public data and falls back per repository without leaking private fields', async t => {
+test('GitHub paginates the public repository list and only publishes the configured cards and fields', async t => {
     const warnings = t.mock.method(console, 'warn', () => {});
-    t.mock.method(globalThis, 'fetch', async url => url.endsWith('/offline')
-        ? new Response('', { status: 503 })
-        : Response.json({
-            name: 'live', description: 'Updated', owner: { avatar_url: 'https://avatars.githubusercontent.com/u/1' },
-            stargazers_count: 20, open_issues_count: 4, forks_count: 1, privateField: 'do not publish',
-        }));
+    const repo = {
+        name: 'live', description: 'Updated', owner: { avatar_url: 'https://avatars.githubusercontent.com/u/1' },
+        stargazers_count: 20, open_issues_count: 4, forks_count: 1, privateField: 'do not publish',
+    };
+    const requests = t.mock.method(globalThis, 'fetch', async (url, options) => {
+        assert.equal(options.headers.Authorization, 'Bearer build-token');
+        const page = new URL(url).searchParams.get('page');
+        if (page === '1') {
+            return Response.json([repo, { ...repo, name: 'unlisted' }, { ...repo, name: 'offline', private: true }], {
+                headers: { Link: '<https://api.github.com/users/yajra/repos?page=2>; rel="next"' },
+            });
+        }
+        return Response.json([{ ...repo, name: 'second', stargazers_count: 3 }]);
+    });
     const offline = { name: 'offline', stars: 10 };
-    const [live, cached] = await loadProjects([offline, { name: 'live', stars: 1 }], 'build-token');
-    assert.equal(live.stars, 20);
-    assert.equal(live.issues, 4);
-    assert(!('privateField' in live));
-    assert.deepEqual(cached, offline);
+    const results = await loadProjects([offline, { name: 'live', stars: 1 }, { name: 'second', stars: 0 }], 'build-token');
+    assert.deepEqual(results.map(item => item.name), ['live', 'offline', 'second']);
+    assert.equal(results[0].stars, 20);
+    assert.equal(results[0].issues, 4);
+    assert(!('privateField' in results[0]));
+    assert.deepEqual(results[1], offline);
+    assert.equal(results[2].stars, 3);
+    assert.equal(requests.mock.callCount(), 2);
     assert.equal(warnings.mock.callCount(), 1);
     assert(!warnings.mock.calls[0].arguments[0].includes('build-token'));
 });
@@ -51,7 +62,10 @@ test('failed lookups use the most recently published snapshot before the bundled
     const fetch = t.mock.method(globalThis, 'fetch', async url => url === previousUrl
         ? Response.json([{ name: 'cached', stars: 16 }])
         : new Response('', { status: 429 }));
-    const results = await loadProjects([{ name: 'cached', stars: 2 }, { name: 'new', stars: 1 }], '', previousUrl);
+    const results = await loadProjects([{ name: 'cached', stars: 2 }, { name: 'new', stars: 1 }], 'build-token', previousUrl);
     assert.deepEqual(results, [{ name: 'cached', stars: 16 }, { name: 'new', stars: 1 }]);
-    assert.equal(fetch.mock.calls.filter(call => call.arguments[0] === previousUrl).length, 1);
+    assert.equal(fetch.mock.callCount(), 2);
+    const [url, options] = fetch.mock.calls[1].arguments;
+    assert.equal(url, previousUrl);
+    assert.equal(options.headers, undefined);
 });
