@@ -1,0 +1,56 @@
+---
+import '../../resources/css/docs.css';
+import Footer from '../components/Footer.astro';
+import { production } from '../config/site.mjs';
+
+interface Props {
+    title: string;
+    description?: string | null;
+    canonical?: string;
+    docs?: boolean;
+    missing?: boolean;
+}
+const { title, description, canonical = Astro.url.pathname, docs = false, missing = false } = Astro.props;
+const summary = description || 'Arjay Angeles, also known as yajra, is an open source software advocate and a Laravel enthusiast. He is the author of many open source projects and a contributor to the Laravel community.';
+const url = new URL(canonical, Astro.site);
+const image = new URL('/img/og-image.jpg', Astro.site);
+---
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>{title} - YajraBox</title>
+        <meta name="description" content={summary} />
+        {(!production || missing) && <meta name="robots" content="noindex" />}
+        {!missing && <link rel="canonical" href={url} />}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={url} />
+        <meta property="og:title" content={title + ' - YajraBox'} />
+        <meta property="og:description" content={summary} />
+        <meta property="og:image" content={image} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title + ' - YajraBox'} />
+        <meta name="twitter:description" content={summary} />
+        <meta name="twitter:image" content={image} />
+        <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png" />
+        <link rel="manifest" href="/img/favicon/site.webmanifest" />
+        <link rel="mask-icon" href="/img/favicon/safari-pinned-tab.svg" color="#ff2d20" />
+        <link rel="shortcut icon" href="/img/favicon/favicon.ico" />
+        <meta name="msapplication-TileColor" content="#ff2d20" />
+        <meta name="msapplication-config" content="/img/favicon/browserconfig.xml" />
+        <meta name="theme-color" content="#ffffff" />
+        <meta name="color-scheme" content="light" />
+        <link rel="stylesheet" href="https://use.typekit.net/ins2wgm.css" />
+        <slot name="head" />
+    </head>
+    <body class="h-full antialiased font-sans text-gray-900 dark:bg-dark-700 dark:text-gray-300" x-data="{ navIsOpen: false }">
+        <slot />
+        <Footer />
+        <script>
+            import '../../resources/js/app.js';
+        </script>
+    </body>
+</html>

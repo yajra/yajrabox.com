@@ -1,0 +1,30 @@
+---
+const profiles = [
+    { name: 'Twitter', href: 'https://twitter.com/aqangeles' },
+    { name: 'GitHub', href: 'https://github.com/yajra' },
+];
+---
+<footer class="relative pt-12 dark:bg-dark-700">
+    <div class="max-w-screen-2xl mx-auto w-full px-5">
+        <div class="text-center text-xs text-gray-700 sm:text-sm dark:text-gray-500">
+            <div class="max-w-sm mx-auto">
+                Arjay Angeles, also known as "<cite>yajra</cite>", is an open source software advocate and a Laravel
+                enthusiast. He is the author of many open source projects and a contributor to the Laravel community.
+            </div>
+            <ul class="mt-6 flex justify-center items-center space-x-3">
+                {profiles.map(({ name, href }) => (
+                    <li>
+                        <a href={href}>
+                            <img class="inline-block dark:hidden" src={`/img/social/${name.toLowerCase()}.min.svg`} alt={name} width="24" height="24" />
+                            <img class="hidden dark:inline-block" src={`/img/social/${name.toLowerCase()}.dark.min.svg`} alt={name} width="24" height="24" />
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+        <div class="mt-10 border-t pt-6 pb-16 border-gray-200 dark:border-dark-500 text-center text-xs text-gray-700 dark:text-gray-400">
+            <p>YajraBox Copyright &copy; {new Date().getFullYear()}.</p>
+            <p class="mt-6">Code highlighting provided by <a href="https://shiki.style">Shiki</a></p>
+        </div>
+    </div>
+</footer>

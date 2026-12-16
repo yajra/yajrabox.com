@@ -1,0 +1,154 @@
+[
+    {
+        "name": "laravel-datatables",
+        "description": "jQuery DataTables API for Laravel",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 4861,
+        "issues": 38,
+        "forks": 845
+    },
+    {
+        "name": "laravel-oci8",
+        "description": "Oracle DB driver for Laravel via OCI8",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 873,
+        "issues": 21,
+        "forks": 248
+    },
+    {
+        "name": "laravel-datatables-html",
+        "description": "Laravel DataTables HTML Builder Plugin",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 287,
+        "issues": 4,
+        "forks": 68
+    },
+    {
+        "name": "laravel-datatables-buttons",
+        "description": "Laravel DataTables Buttons Plugin",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 256,
+        "issues": 8,
+        "forks": 59
+    },
+    {
+        "name": "laravel-auditable",
+        "description": "Basic Auditable package for Eloquent Model.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 176,
+        "issues": 2,
+        "forks": 24
+    },
+    {
+        "name": "laravel-admin-template",
+        "description": "Laravel 4.2 Bootstrap Admin Starter Template [with Oracle DB Support]",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 151,
+        "issues": 4,
+        "forks": 111
+    },
+    {
+        "name": "laravel-datatables-editor",
+        "description": "Laravel DataTables Editor Integration.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 120,
+        "issues": 3,
+        "forks": 16
+    },
+    {
+        "name": "laravel-acl",
+        "description": "Laravel ACL is a simple role, permission ACL for Laravel Framework.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 113,
+        "issues": 1,
+        "forks": 32
+    },
+    {
+        "name": "datatables",
+        "description": "A package that installs the complete Laravel DataTables core & plugins.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 98,
+        "issues": 0,
+        "forks": 7
+    },
+    {
+        "name": "laravel-datatables-fractal",
+        "description": "Laravel DataTables Fractal Plugin.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 97,
+        "issues": 1,
+        "forks": 19
+    },
+    {
+        "name": "pdo-via-oci8",
+        "description": "PHP PDO_OCI functions via OCI8 extension",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 91,
+        "issues": 16,
+        "forks": 69
+    },
+    {
+        "name": "laravel-address",
+        "description": "Philippines Regions, Provinces, Cities and Barangays Address Lookup API for Laravel.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 41,
+        "issues": 4,
+        "forks": 19
+    },
+    {
+        "name": "homestead-oracle",
+        "description": "Laravel local development environment with Oracle XE 11g",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 31,
+        "issues": 5,
+        "forks": 11
+    },
+    {
+        "name": "laravel-datatables-vite",
+        "description": "Laravel DataTables with Vite",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 23,
+        "issues": 2,
+        "forks": 9
+    },
+    {
+        "name": "zillow",
+        "description": "A simple Laravel Wrapper for the Zillow API services.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 15,
+        "issues": 2,
+        "forks": 7
+    },
+    {
+        "name": "laravel-datatables-scout",
+        "description": "Laravel DataTables plugin to support Laravel Scout.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 12,
+        "issues": 3,
+        "forks": 4
+    },
+    {
+        "name": "yajrabox.com",
+        "description": "Source code of yajrabox.com website.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 12,
+        "issues": 7,
+        "forks": 16
+    },
+    {
+        "name": "laravel-datatables-assets",
+        "description": "A personal collection of DataTables server-side and client-side scripts.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 10,
+        "issues": 0,
+        "forks": 4
+    },
+    {
+        "name": "laravel-datatables-ui",
+        "description": "Laravel DataTables UI Preset",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 10,
+        "issues": 0,
+        "forks": 0
+    }
+]

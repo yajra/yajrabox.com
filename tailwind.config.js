@@ -1,19 +1,9 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
-import forms from '@tailwindcss/forms';
-import typography from '@tailwindcss/typography';
 
 /** @type {import('tailwindcss').Config} */
 export default {
     important: true,
-    content: [
-        './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
-        './vendor/laravel/jetstream/**/*.blade.php',
-        './**/*.css',
-        './**/*.blade.php',
-        './**/*.js',
-        './**/*.md',
-    ],
-    dark: 'class',
+    content: ['./src/**/*.{astro,ts,js,mjs}', './resources/js/**/*.js'],
     theme: {
         extend: {
             fontSize: {
@@ -116,7 +106,4 @@ export default {
         },
     },
 
-    plugins: [
-        typography,
-    ],
 };

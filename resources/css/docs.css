@@ -1,12 +1,11 @@
 @import "./docs/_typography.css";
 @import "./docs/_sidebar_layout.css";
 @import "./docs/_docs.css";
-@import "./docs/_carbon_ads.css";
 @import "./docs/_accessibility.css";
 @import "./docs/_dark_mode.css";
 @import "./docs/_code.css";
 
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -43,3 +42,8 @@
 .version-colors div.security-fixes div:first-child {
     @apply bg-orange-600;
 }
+
+/* Utilities used inside the Markdown repositories (ignored by Git). */
+@source inline("grid md:grid-cols-2 gap-4 flex text-sm text-xs font-bold underline");
+@source "../../src";
+@source "../js";

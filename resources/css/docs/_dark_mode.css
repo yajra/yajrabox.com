@@ -51,40 +51,7 @@
     }
 }
 
-/* Carbon ads */
-#carbonads {
-    @apply dark:bg-dark-600;
-
-    & .carbon-text {
-        @apply dark:text-gray-400;
-    }
-
-    & .carbon-poweredby {
-        @apply dark:text-gray-500;
-    }
-}
-
-html #docs_search__version_arrow_dark {
-    display: none;
-}
-
-/* Dark mode icons */
-html.dark {
-    #docs_search__version_arrow {
-        display: none;
-    }
-
-    #docs_search__version_arrow_dark,
-    #footer__twitter_dark,
-    #footer__github_dark,
-    #footer__discord_dark,
-    #footer__youtube_dark {
-        @apply dark:hidden;
-    }
-}
-
-/* Color mode buttons */
-#header__sun, #header__moon, #header__indeterminate { display: none; }
-html[color-theme="dark"] #header__moon { display: block; }
-html[color-theme="light"] #header__sun { display: block; }
-html[color-theme="system"] #header__indeterminate { display: block; }
+.theme-switcher button { display: none; }
+html[color-theme="dark"] .theme-switcher .moon,
+html[color-theme="light"] .theme-switcher .sun,
+html[color-theme="system"] .theme-switcher .system { display: block; }

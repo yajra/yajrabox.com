@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { readEditions } from '../lib/editions.mjs';
+const editions = readEditions();
+---
+<BaseLayout title="Page not found" missing>
+    <Header />
+    <main class="mx-auto max-w-screen-md px-8 py-16">
+        <h1 class="text-4xl font-bold">Page not found</h1>
+        <section class="mt-6" id="alternatives" hidden data-editions={JSON.stringify(editions)}>
+            <p>This page is available in other documentation versions.</p>
+            <ul class="list-custom mt-4 space-y-2 text-blue-800"></ul>
+        </section>
+        <p class="mt-6"><a class="text-blue-800 underline" href="/docs">Browse documentation</a></p>
+    </main>
+    <script is:inline>
+        const [, prefix, pkg, , page] = location.pathname.split('/');
+        const alternatives = document.getElementById('alternatives');
+        const editions = JSON.parse(alternatives.dataset.editions);
+        for (const edition of editions) {
+            if (prefix !== 'docs' || pkg !== edition.pkg || !edition.pages.includes(page)) continue;
+            const link = document.createElement('a');
+            link.href = edition.base + '/' + page;
+            link.textContent = edition.version;
+            const item = document.createElement('li');
+            item.append(link);
+            alternatives.querySelector('ul').append(item);
+            alternatives.hidden = false;
+        }
+    </script>
+</BaseLayout>
