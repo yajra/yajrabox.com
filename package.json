@@ -2,6 +2,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "docs:sync": "node scripts/sync-docs.mjs",
         "dev": "vite",
         "build": "vite build"
     },
