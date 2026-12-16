@@ -1,5 +1,5 @@
 ---
-import { projectGroup, projectTitle, projectLinks } from '../lib/projects.mjs';
+import { projectEcosystem, projectGroup, projectTitle, projectLinks } from '../lib/projects.mjs';
 import { versionLabel } from '../config/docs.mjs';
 import ProjectIcon from './ProjectIcon.astro';
 import type snapshot from '../config/projects.json';
@@ -26,16 +26,19 @@ const stats = [
     },
 ];
 ---
-<article class="project" data-project={project.name} data-group={projectGroup(project.name)}>
+<article class="project" data-project={project.name} data-group={projectGroup(project.name)} data-ecosystem={projectEcosystem(project.name)}>
     <div class="project-heading">
         <ProjectIcon name={project.name} />
+        {links.package && (
+            <a class="package-id" href={links.package.href}>{links.package.id}</a>
+        )}
         <a class="repo-link" href={links.github} aria-label={`yajra/${project.name} on GitHub`} title={`yajra/${project.name}`}>
             <img src="/img/social/github.min.svg" class="dark:hidden" width="18" height="18" alt="" />
             <img src="/img/social/github.dark.min.svg" class="hidden dark:block" width="18" height="18" alt="" />
         </a>
     </div>
     <h2><a href={links.href}>{title}</a></h2>
-    <p>{project.description}</p>
+    <p>{links.package?.description ?? project.description}</p>
     <div class="project-meta">
         <div class="project-stats">
             {stats.map(({ label, count, href, path }) => (
@@ -65,7 +68,9 @@ const stats = [
                 </details>
             </div>
         ) : (
-            <a class="project-source" href={links.github}>GitHub <span aria-hidden="true">↗</span></a>
+            <a class="project-source" href={links.href} aria-label={`${title} — ${links.label}`}>
+                {links.label} <span aria-hidden="true">↗</span>
+            </a>
         )}
     </div>
 </article>

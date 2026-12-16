@@ -6,7 +6,7 @@ import { editions, packages, versionLabel } from '../src/config/docs.mjs';
 import {
     articleParts, formatHtml, guideVersions, indexData, indexVersions, navigation, pageMetadata, prepareMarkdown, replaceLinks,
 } from '../src/lib/documentation.mjs';
-import { projectGroup, projectLinks, projectTitle } from '../src/lib/projects.mjs';
+import { directoryProjects, projectEcosystem, projectGroup, projectLinks, projectTitle } from '../src/lib/projects.mjs';
 import projects from '../src/config/projects.json' with { type: 'json' };
 
 test('every configured branch has a landing page and a usable navigation index', () => {
@@ -96,6 +96,48 @@ test('the project directory groups related packages and preserves their acronyms
     assert.equal(projectGroup('pdo-via-oci8'), 'Oracle');
     assert.equal(projectGroup('homestead-oracle'), 'Oracle');
     assert.equal(projectGroup('laravel-auditable'), 'Other');
+});
+
+test('the directory leads with each package family and preserves the remaining repository order', () => {
+    const incoming = projects.toReversed();
+    const cards = directoryProjects(incoming);
+    const families = [
+        ['DataTables', 'laravel-datatables', 'laravel-datatables-go', 'laravel-datatables-rust'],
+        ['Oracle', 'laravel-oci8', 'laravel-oracle-go', 'laravel-oracle-rust'],
+        ['ACL', 'laravel-acl', 'laravel-acl-go', 'laravel-acl-rust'],
+    ];
+    for (const [index, [topic, ...names]] of families.entries()) {
+        const row = cards.slice(index * 3, index * 3 + 3).map(card => card.name);
+        assert.deepEqual(row, names);
+        assert.deepEqual(row.map(projectEcosystem), ['PHP', 'Go', 'Rust']);
+        assert(row.every(name => projectGroup(name) === topic));
+        assert.equal(projectTitle(row[1]), topic + ' for Go');
+        assert.equal(projectTitle(row[2]), topic + ' for Rust');
+    }
+    const featured = families.flatMap(([, ...names]) => names);
+    assert.deepEqual(cards.slice(featured.length), incoming.filter(card => !featured.includes(card.name)));
+    assert.equal(projectEcosystem('laravel-datatables-vite'), 'Other');
+});
+
+test('Go modules and Rust crates link to their published names and docs without PHP version menus', () => {
+    const docs = readEditions();
+    for (const topic of ['datatables', 'oracle', 'acl']) {
+        const go = projectLinks(`laravel-${topic}-go`, docs);
+        assert.equal(go.package.href, `https://go.yajrabox.com/${topic}`);
+        assert.equal(go.href, `https://pkg.go.dev/go.yajrabox.com/${topic}`);
+        const rust = projectLinks(`laravel-${topic}-rust`, docs);
+        const crate = topic === 'acl' ? 'laravel-acl' : `laravel-${topic}-rust`;
+        assert.equal(rust.package.href, `https://crates.io/crates/${crate}`);
+        assert.equal(rust.href, `https://docs.rs/${crate}/latest/`);
+        for (const [language, port] of Object.entries({ go, rust })) {
+            assert.deepEqual(port.versions, []);
+            assert.equal(port.github, `https://github.com/yajra/laravel-${topic}-${language}`);
+        }
+    }
+    assert.equal(projectLinks('laravel-datatables', docs).package.href, 'https://packagist.org/packages/yajra/laravel-datatables-oracle');
+    assert(projects.some(project => project.name === 'go.yajrabox.com'));
+    assert.equal(projectEcosystem('go.yajrabox.com'), 'Go');
+    assert.equal(projectLinks('go.yajrabox.com', docs).href, 'https://go.yajrabox.com/');
 });
 
 test('project links only select available plugin pages', () => {

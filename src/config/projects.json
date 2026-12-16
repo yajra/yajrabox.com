@@ -150,5 +150,61 @@
         "stars": 10,
         "issues": 0,
         "forks": 0
+    },
+    {
+        "name": "laravel-datatables-go",
+        "description": "Server-side DataTables processing in Laravel for Go, including search, sorting, and pagination.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
+    },
+    {
+        "name": "laravel-datatables-rust",
+        "description": "Laravel DataTables for Rust",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 1,
+        "issues": 0,
+        "forks": 0
+    },
+    {
+        "name": "laravel-oracle-go",
+        "description": "Oracle database support for Laravel for Go. Queries, schema operations and PL/SQL using godror.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
+    },
+    {
+        "name": "laravel-oracle-rust",
+        "description": "Rust port of Laravel OCI8 for querying Oracle databases, managing schemas, and calling stored procedures.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 1,
+        "forks": 0
+    },
+    {
+        "name": "laravel-acl-go",
+        "description": "Manage roles, grant permissions, and authorize requests in Laravel for Go.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
+    },
+    {
+        "name": "laravel-acl-rust",
+        "description": "Role and permission management in Rust with optional Laravel for Rust and SQLite integration.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
+    },
+    {
+        "name": "go.yajrabox.com",
+        "description": "Go module discovery and package index for YajraBox",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
     }
 ]
