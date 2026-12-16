@@ -1,6 +1,8 @@
 ---
 import '../../resources/css/docs.css';
+import AdSenseScript from '../components/AdSenseScript.astro';
 import Footer from '../components/Footer.astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import { production } from '../config/site.mjs';
 
 interface Props {
@@ -44,11 +46,13 @@ const image = new URL('/img/og-image.jpg', Astro.site);
         <meta name="theme-color" content="#ffffff" />
         <meta name="color-scheme" content="light" />
         <link rel="stylesheet" href="https://use.typekit.net/ins2wgm.css" />
+        {docs && <AdSenseScript />}
         <slot name="head" />
     </head>
     <body class="h-full antialiased font-sans text-gray-900 dark:bg-dark-700 dark:text-gray-300" x-data="{ navIsOpen: false }">
         <slot />
         <Footer />
+        <GoogleAnalytics />
         <script>
             import '../../resources/js/app.js';
         </script>

@@ -3,6 +3,7 @@ import type { ComponentProps } from 'astro/types';
 import Navigation from './Navigation.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import GitHubSponsor from './GitHubSponsor.astro';
+import AdSenseUnit from './AdSenseUnit.astro';
 type Props = ComponentProps<typeof Navigation> & { title: string };
 const { title, groups, current } = Astro.props;
 ---
@@ -17,6 +18,7 @@ const { title, groups, current } = Astro.props;
             <nav id="indexed-nav" aria-label="Documentation" class="mt-4">
                 <Navigation {groups} {current} />
             </nav>
+            <AdSenseUnit placement="sidebar" />
         </div>
     </div>
 </aside>

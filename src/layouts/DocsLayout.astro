@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
 import { packages } from '../config/docs.mjs';
 import BaseLayout from './BaseLayout.astro';
+import AdSenseUnit from '../components/AdSenseUnit.astro';
 import DocsSidebar from '../components/DocsSidebar.astro';
 import VersionSelector from '../components/VersionSelector.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
@@ -44,6 +45,7 @@ const upcoming = version === 'master' || Number(version) > Number(config.current
                             )}
                         </blockquote>
                     )}
+                    <div class="block mb-10"><AdSenseUnit placement="article" /></div>
                     <Fragment set:html={entry.rendered!.html} />
                     <div class="flex justify-end">
                         <a href={`https://github.com/yajra/${pkg}-docs/edit/${version}/${page}.md`}

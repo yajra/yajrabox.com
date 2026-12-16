@@ -1,0 +1,29 @@
+---
+import { ads } from '../config/site.mjs';
+---
+{ads.enabled && (
+    <script is:inline data-client={ads.client}>
+        // The production build is also accessible on pages.dev. Only monetize the live domain.
+        if (location.hostname === 'yajrabox.com') {
+            const script = document.createElement('script');
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + document.currentScript.dataset.client;
+            document.head.append(script);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                // The desktop sidebar can start hidden. Never queue an unmeasurable slot.
+                const observer = new ResizeObserver(entries => {
+                    for (const { target, contentRect } of entries) {
+                        if (contentRect.width <= 0) continue;
+                        observer.unobserve(target);
+                        const template = target.querySelector('template');
+                        template.replaceWith(template.content);
+                        (window.adsbygoogle = window.adsbygoogle || []).push({});
+                    }
+                });
+                document.querySelectorAll('[data-ad-placement]').forEach(el => observer.observe(el));
+            });
+        }
+    </script>
+)}
