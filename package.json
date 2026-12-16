@@ -8,9 +8,11 @@
     "scripts": {
         "docs:sync": "node scripts/sync-docs.mjs",
         "dev": "node scripts/sync-docs.mjs --build && astro dev",
-        "build": "node scripts/sync-docs.mjs --build && astro build",
+        "build": "node scripts/sync-docs.mjs --build && astro build && node scripts/generate-site.mjs && node scripts/verify-build.mjs",
         "preview": "astro preview",
-        "test": "node --test tests/*.test.mjs"
+        "lint": "node --check astro.config.mjs && node --check tailwind.config.js && find scripts src resources/js tests -type f \\( -name '*.mjs' -o -name '*.js' -o -name '*.ts' \\) -print0 | xargs -0 -n1 node --check",
+        "test": "node --test tests/*.test.mjs",
+        "check:pages": "node scripts/check-pages.mjs"
     },
     "dependencies": {
         "@alpinejs/focus": "^3.10.4",
