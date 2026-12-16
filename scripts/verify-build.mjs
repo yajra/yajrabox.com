@@ -17,6 +17,10 @@ for (const file of files) {
 }
 assert(existsSync('dist/404.html'));
 assert.equal(JSON.parse(read('project-stats.json')).length, snapshot.length);
+const homepage = read('index.html');
+assert(homepage.includes('href="/" aria-current="page"'), 'Projects should be the active navigation link');
+const cards = Array.from(homepage.matchAll(/data-project="([^"]+)"/g), match => match[1]);
+assert.deepEqual(cards.sort(), snapshot.map(project => project.name).sort(), 'Missing or duplicate projects');
 assert.equal(read('ads.txt').trim(), `google.com, ${ads.client.slice(3)}, DIRECT, f08c47fec0942fa0`);
 assert(read('robots.txt').includes(site + '/sitemap.xml'));
 

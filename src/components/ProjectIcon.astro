@@ -1,0 +1,31 @@
+---
+interface Props { name: string }
+const { name } = Astro.props;
+
+const icons: Record<string, string> = {
+    'laravel-datatables': 'M3 4h18v16H3z M3 9h18M3 14.5h18M9 9v11',
+    'laravel-oci8': 'M4 6a8 3.5 0 1 0 16 0a8 3.5 0 1 0-16 0v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0',
+    'laravel-datatables-html': 'M7 6 1.5 12 7 18m10-12 5.5 6-5.5 6M14 3l-4 18',
+    'laravel-datatables-buttons': 'M9 16H3V5h18v8M6.5 9h5M12 12l2.5 9 2-3.5 3.5-2zM17 17l4 4',
+    'laravel-auditable': 'M3 11a9 9 0 1 1 2.5 7.2M3 5.5V11h5.5M12 7v5l3.5 2',
+    'laravel-admin-template': 'M2.5 4h19v16h-19zM2.5 9h19M8.5 9v11M12 13h6m-6 3.5h3.5',
+    'laravel-datatables-editor': 'M13 4H3v17h17V11M9 15l1-4L19 2l3 3-9 9zM16.5 4.5l3 3',
+    'laravel-acl': 'M12 2 3.5 5v6c0 5 4.5 9 8.5 11 4-2 8.5-6 8.5-11V5zM8.5 11.5l2.5 2.5 5-5',
+    'datatables': 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+    'laravel-datatables-fractal': 'M12 2l5 8H7zM6 13l5 8H1zM18 13l5 8H13z',
+    'pdo-via-oci8': 'M2 12h5l2-5 5 11 2-6h6M4 8V6c0-5 16-5 16 0v2M4 16v2c0 5 16 5 16 0v-2',
+    'laravel-address': 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0',
+    'homestead-oracle': 'M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7',
+    'laravel-datatables-vite': 'M14 2 3.5 14H11l-1 8 10.5-13H13z',
+    'zillow': 'M2 11 12 2l10 9M4 9v12h16V9M9 11h6l-6 6h6',
+    'laravel-datatables-scout': 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6M10 7v6',
+    'yajrabox.com': 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M2.5 12h19M12 2.5c-5 5-5 14 0 19 5-5 5-14 0-19',
+    'laravel-datatables-assets': 'M2 5h7l2 3h11v12H2zM2 11h20',
+    'laravel-datatables-ui': 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+};
+const box = 'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10';
+---
+<svg class="project-icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"
+    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d={icons[name] ?? box} />
+</svg>

@@ -6,7 +6,7 @@ import { editions, packages, versionLabel } from '../src/config/docs.mjs';
 import {
     articleParts, formatHtml, guideVersions, indexData, indexVersions, navigation, pageMetadata, prepareMarkdown, replaceLinks,
 } from '../src/lib/documentation.mjs';
-import { projectLinks, projectTitle } from '../src/lib/projects.mjs';
+import { projectGroup, projectLinks, projectTitle } from '../src/lib/projects.mjs';
 import projects from '../src/config/projects.json' with { type: 'json' };
 
 test('every configured branch has a landing page and a usable navigation index', () => {
@@ -87,9 +87,19 @@ test('Markdown preserves custom anchors, relative links, GFM and legacy callouts
     assert.equal(html, '<h2 id="v7"><a href="#v7">v7.0</a></h2><a href="/docs/pkg/9.0/usage">Read</a>');
 });
 
+test('the project directory groups related packages and preserves their acronyms', () => {
+    assert.equal(projectTitle('laravel-datatables-html'), 'Laravel DataTables HTML');
+    assert.equal(projectTitle('pdo-via-oci8'), 'PDO via OCI8');
+    assert.equal(projectTitle('laravel-acl'), 'Laravel ACL');
+    assert.equal(projectGroup('laravel-datatables-buttons'), 'DataTables');
+    assert.equal(projectGroup('datatables'), 'DataTables');
+    assert.equal(projectGroup('pdo-via-oci8'), 'Oracle');
+    assert.equal(projectGroup('homestead-oracle'), 'Oracle');
+    assert.equal(projectGroup('laravel-auditable'), 'Other');
+});
+
 test('project links only select available plugin pages', () => {
     const docs = readEditions();
-    assert.equal(projectTitle('laravel-datatables-html'), 'Laravel DataTables Html');
     assert.equal(projectLinks('laravel-datatables-html', docs).href, '/docs/laravel-datatables/13.0/html-installation');
     assert.equal(projectLinks('pdo-via-oci8', docs).href, '/docs/laravel-oci8/13.0');
     assert.equal(projectLinks('zillow', docs).href, 'https://github.com/yajra/zillow');

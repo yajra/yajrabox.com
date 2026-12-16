@@ -1,9 +1,17 @@
 import { packages } from '../config/docs.mjs';
 
 export function projectTitle(name) {
-    return name.split('-').map(word => word === 'datatables'
-        ? 'DataTables'
-        : word[0].toUpperCase() + word.slice(1)).join(' ');
+    const labels = {
+        datatables: 'DataTables', html: 'HTML', acl: 'ACL', ui: 'UI', oci8: 'OCI8',
+        pdo: 'PDO', via: 'via', 'yajrabox.com': 'YajraBox.com',
+    };
+    return name.split('-').map(word => labels[word] ?? word[0].toUpperCase() + word.slice(1)).join(' ');
+}
+
+export function projectGroup(name) {
+    if (name.includes('datatables')) return 'DataTables';
+    if (name.includes('oci8') || name.includes('oracle')) return 'Oracle';
+    return 'Other';
 }
 
 /**
