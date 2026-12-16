@@ -58,6 +58,8 @@ npm run check:pages -- https://yajrabox.com
 
 Use the Git-connected `yajrabox` project for `yajra/yajrabox.com`. Set the production branch to `main`, the build command to `npm run build` and the output directory to `dist`. Enable non-production branches for previews, including `develop`.
 
+The [site checks workflow](.github/workflows/checks.yml) requests a Pages build after a successful push to `main` or `develop`. Store the two branch-specific Pages hook URLs as GitHub Actions secrets named `PAGES_DEPLOY_HOOK_MAIN` and `PAGES_DEPLOY_HOOK_DEVELOP`. The deployment job runs without a checkout or repository permissions. Pull requests only run the checks. A successful hook request starts a build. Verify its outcome in Cloudflare Pages.
+
 | Setting | Purpose |
 | --- | --- |
 | `NODE_VERSION` | Match `.node-version` |

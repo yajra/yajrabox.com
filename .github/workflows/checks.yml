@@ -23,3 +23,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm test
+
+  request-pages-build:
+    needs: static-site
+    if: github.event_name == 'push' && github.repository == 'yajra/yajrabox.com'
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request the Cloudflare Pages build for this branch
+        env:
+          DEPLOY_HOOK: ${{ secrets[github.ref_name == 'main' && 'PAGES_DEPLOY_HOOK_MAIN' || 'PAGES_DEPLOY_HOOK_DEVELOP'] }}
+        run: |
+          test -n "$DEPLOY_HOOK"
+          curl --fail --silent --show-error --max-time 30 --request POST --output /dev/null "$DEPLOY_HOOK"
