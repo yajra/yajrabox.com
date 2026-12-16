@@ -21,6 +21,12 @@ const homepage = read('index.html');
 assert(homepage.includes('href="/" aria-current="page"'), 'Projects should be the active navigation link');
 const cards = Array.from(homepage.matchAll(/data-project="([^"]+)"/g), match => match[1]);
 assert.deepEqual(cards.sort(), snapshot.map(project => project.name).sort(), 'Missing or duplicate projects');
+for (const manifest of ['site.webmanifest', 'manifest.json']) {
+    const { icons } = JSON.parse(read('img/favicon/' + manifest));
+    for (const { src } of icons) {
+        assert(inventory.has(new URL(src, site + '/img/favicon/' + manifest).pathname), `Missing app icon: ${src}`);
+    }
+}
 assert.equal(read('ads.txt').trim(), `google.com, ${ads.client.slice(3)}, DIRECT, f08c47fec0942fa0`);
 assert(read('robots.txt').includes(site + '/sitemap.xml'));
 

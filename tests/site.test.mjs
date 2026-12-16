@@ -10,6 +10,17 @@ function config(env) {
     ], { env, encoding: 'utf8' }));
 }
 
+test('browser and pinned tab icons use the mark from the YajraBox wordmark', () => {
+    const logo = readFileSync('public/img/yajrabox.svg', 'utf8');
+    const icon = readFileSync('public/img/favicon/favicon.svg', 'utf8');
+    const mask = readFileSync('public/img/favicon/safari-pinned-tab.svg', 'utf8');
+    const mark = icon.match(/ d="[^"]+"/)?.[0];
+    const color = icon.match(/fill="(#[a-f0-9]+)"/i)?.[1];
+    assert(mark && logo.includes(mark) && mask.includes(mark));
+    assert(color && logo.includes(color));
+    assert.deepEqual(readFileSync('public/favicon.ico'), readFileSync('public/img/favicon/favicon.ico'));
+});
+
 test('production ads and Analytics are opt-in to the Cloudflare main branch', () => {
     const live = config({ CF_PAGES: '1', CF_PAGES_BRANCH: 'main' });
     assert.equal(live.production, true);
