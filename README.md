@@ -45,7 +45,14 @@ After a build, compare a deployed site to the same documentation revision.
 npm run check:pages -- https://feat-astro-cloudflare-pages.yajrabox.pages.dev
 ```
 
-The check requests pages, redirects, JSON, missing paths and `ads.txt`. It reads response bodies without executing advertising scripts. Use the production URL only after cutover.
+The check requests pages, redirects, JSON, missing paths, project statistics, crawler settings and `ads.txt`. It checks both ad slots and the Analytics measurement ID without executing scripts. The command expects a preview unless the address is the canonical site or you pass `--production`.
+
+Check the first successful production build before switching DNS, then repeat against the live site after cutover.
+
+```sh
+npm run check:pages -- https://yajrabox.pages.dev --production
+npm run check:pages -- https://yajrabox.com
+```
 
 ## Cloudflare Pages
 
