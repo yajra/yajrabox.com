@@ -120,7 +120,7 @@ test('the directory leads with each package family and preserves the remaining r
     assert.equal(projectEcosystem('laravel-datatables-vite'), 'Other');
 });
 
-test('Address filters and links distinguish published packages from the Rust source', () => {
+test('Address filters and links use the published PHP, Go and Rust packages', () => {
     const docs = readEditions();
     const cards = directoryProjects(projects).filter(card => projectGroup(card.name) === 'Address');
     assert.deepEqual(cards.map(card => projectTitle(card.name)), ['Laravel Address', 'Address for Go', 'Address for Rust']);
@@ -133,9 +133,11 @@ test('Address filters and links distinguish published packages from the Rust sou
     assert.equal(go.href, 'https://pkg.go.dev/go.yajrabox.com/address');
     assert.equal(go.github, 'https://github.com/yajra/laravel-address-go');
     assert.equal(go.label, 'Go docs');
-    assert.equal(rust.href, 'https://github.com/yajra/laravel-address-rust');
-    assert.equal(rust.label, 'GitHub');
-    assert.equal(rust.package, undefined);
+    assert.equal(rust.github, 'https://github.com/yajra/laravel-address-rust');
+    assert.equal(rust.package.id, 'laravel-address');
+    assert.equal(rust.package.href, 'https://crates.io/crates/laravel-address');
+    assert.equal(rust.href, 'https://docs.rs/laravel-address/latest/');
+    assert.equal(rust.label, 'Rust docs');
     assert.deepEqual(rust.versions, []);
     assert.deepEqual(go.versions, []);
 });

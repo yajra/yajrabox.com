@@ -60,6 +60,10 @@ const featured = {
         id: 'go.yajrabox.com/address',
         description: 'Seed Philippine address tables and serve cached lookups in Go.',
     },
+    'laravel-address-rust': {
+        id: 'laravel-address',
+        description: 'Import Philippine address data from PSGC workbooks and build cascading address forms.',
+    },
 };
 
 export function directoryProjects(projects) {
