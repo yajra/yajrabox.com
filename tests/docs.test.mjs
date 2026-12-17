@@ -105,6 +105,7 @@ test('the directory leads with each package family and preserves the remaining r
         ['DataTables', 'laravel-datatables', 'laravel-datatables-go', 'laravel-datatables-rust'],
         ['Oracle', 'laravel-oci8', 'laravel-oracle-go', 'laravel-oracle-rust'],
         ['ACL', 'laravel-acl', 'laravel-acl-go', 'laravel-acl-rust'],
+        ['Address', 'laravel-address', 'laravel-address-go', 'laravel-address-rust'],
     ];
     for (const [index, [topic, ...names]] of families.entries()) {
         const row = cards.slice(index * 3, index * 3 + 3).map(card => card.name);
@@ -117,6 +118,26 @@ test('the directory leads with each package family and preserves the remaining r
     const featured = families.flatMap(([, ...names]) => names);
     assert.deepEqual(cards.slice(featured.length), incoming.filter(card => !featured.includes(card.name)));
     assert.equal(projectEcosystem('laravel-datatables-vite'), 'Other');
+});
+
+test('Address filters and links distinguish published packages from the Rust source', () => {
+    const docs = readEditions();
+    const cards = directoryProjects(projects).filter(card => projectGroup(card.name) === 'Address');
+    assert.deepEqual(cards.map(card => projectTitle(card.name)), ['Laravel Address', 'Address for Go', 'Address for Rust']);
+    assert.deepEqual(cards.filter(card => projectEcosystem(card.name) === 'Rust').map(card => card.name), ['laravel-address-rust']);
+    const [php, go, rust] = cards.map(card => projectLinks(card.name, docs));
+    assert.equal(php.package.href, 'https://packagist.org/packages/yajra/laravel-address');
+    assert.equal(php.href, 'https://github.com/yajra/laravel-address');
+    assert.deepEqual(php.versions, []);
+    assert.equal(go.package.href, 'https://go.yajrabox.com/address');
+    assert.equal(go.href, 'https://pkg.go.dev/go.yajrabox.com/address');
+    assert.equal(go.github, 'https://github.com/yajra/laravel-address-go');
+    assert.equal(go.label, 'Go docs');
+    assert.equal(rust.href, 'https://github.com/yajra/laravel-address-rust');
+    assert.equal(rust.label, 'GitHub');
+    assert.equal(rust.package, undefined);
+    assert.deepEqual(rust.versions, []);
+    assert.deepEqual(go.versions, []);
 });
 
 test('Go modules and Rust crates link to their published names and docs without PHP version menus', () => {

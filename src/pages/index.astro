@@ -12,7 +12,7 @@ const editions = readEditions();
 const projects = directoryProjects(await projectData);
 const ecosystems = ['All projects', ...new Set(projects.map(project => projectEcosystem(project.name)))];
 const groups = new Set(projects.map(project => projectGroup(project.name)));
-const description = 'DataTables, Oracle, and access control for Laravel apps in PHP, Go, and Rust.';
+const description = 'DataTables, Oracle, access control, and Philippine address lookup for Laravel apps in PHP, Go, and Rust.';
 ---
 <BaseLayout title="Open Source Projects" description={`${description} Maintained by Arjay Angeles.`} canonical="/">
     <Header projects />

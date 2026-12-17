@@ -200,6 +200,22 @@
         "forks": 0
     },
     {
+        "name": "laravel-address-go",
+        "description": "Philippine address lookup, PSGC seeding and cascading address forms for Laravel for Go.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
+    },
+    {
+        "name": "laravel-address-rust",
+        "description": "Philippine address lookup for Laravel for Rust with PSGC regions, provinces, cities and barangays.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
+    },
+    {
         "name": "go.yajrabox.com",
         "description": "Go module discovery and package index for YajraBox",
         "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",

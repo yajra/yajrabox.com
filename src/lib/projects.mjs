@@ -6,7 +6,14 @@ export const registries = {
     Rust: { label: 'crates.io', href: 'https://crates.io/users/yajra' },
 };
 
-// Keep the three implementations of each package together, regardless of star counts.
+// Card ordering is independent of registry availability.
+const families = [
+    ['laravel-datatables', 'laravel-datatables-go', 'laravel-datatables-rust'],
+    ['laravel-oci8', 'laravel-oracle-go', 'laravel-oracle-rust'],
+    ['laravel-acl', 'laravel-acl-go', 'laravel-acl-rust'],
+    ['laravel-address', 'laravel-address-go', 'laravel-address-rust'],
+];
+
 // Published names can differ from the repository, particularly for Composer and Cargo.
 const featured = {
     'laravel-datatables': {
@@ -45,10 +52,18 @@ const featured = {
         id: 'laravel-acl',
         description: 'Check roles and permissions in memory or persist them with SQLite.',
     },
+    'laravel-address': {
+        id: 'yajra/laravel-address',
+        description: 'Look up Philippine regions, provinces, cities, and barangays in Laravel.',
+    },
+    'laravel-address-go': {
+        id: 'go.yajrabox.com/address',
+        description: 'Seed Philippine address tables and serve cached lookups in Go.',
+    },
 };
 
 export function directoryProjects(projects) {
-    const order = new Map(Object.keys(featured).map((name, index) => [name, index]));
+    const order = new Map(families.flat().map((name, index) => [name, index]));
     const rank = name => order.get(name) ?? order.size;
     return projects.toSorted((a, b) => rank(a.name) - rank(b.name));
 }
@@ -74,6 +89,7 @@ export function projectGroup(name) {
     if (name.includes('datatables')) return 'DataTables';
     if (name.includes('oci8') || name.includes('oracle')) return 'Oracle';
     if (name.startsWith('laravel-acl')) return 'ACL';
+    if (name.startsWith('laravel-address')) return 'Address';
     return 'Other';
 }
 
@@ -103,7 +119,8 @@ export function projectLinks(name, editions) {
     const extension = name.match(/^laravel-datatables-(.+)$/)?.[1];
     const pkg = extension ? 'laravel-datatables' : name.includes('oci8') ? 'laravel-oci8' : name;
     const config = packages[pkg];
-    if (!config) return fallback;
+    const composer = item && { ...item, href: `https://packagist.org/packages/${item.id}` };
+    if (!config) return { ...fallback, package: composer };
     const preferred = extension === 'scout' ? 'scout-search' : extension + '-installation';
     const versions = editions.filter(edition => edition.pkg === pkg).map(({ base, version, pages }) => ({
         version,
@@ -111,6 +128,6 @@ export function projectLinks(name, editions) {
     }));
     return {
         github, href: versions.find(link => link.version === config.current).href, label: 'Docs', versions,
-        package: item && { ...item, href: `https://packagist.org/packages/${item.id}` },
+        package: composer,
     };
 }
