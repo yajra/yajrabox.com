@@ -10,6 +10,7 @@ export const registries = {
 const families = [
     ['laravel-datatables', 'laravel-datatables-go', 'laravel-datatables-rust'],
     ['laravel-oci8', 'laravel-oracle-go', 'laravel-oracle-rust'],
+    ['laravel-sql-loader', 'laravel-sql-loader-go', 'laravel-sql-loader-rust'],
     ['laravel-acl', 'laravel-acl-go', 'laravel-acl-rust'],
     ['laravel-address', 'laravel-address-go', 'laravel-address-rust'],
 ];
@@ -43,6 +44,14 @@ const featured = {
     'laravel-sql-loader': {
         id: 'yajra/laravel-sql-loader',
         description: 'Bulk load CSV files and arrays into Oracle tables with SQL*Loader.',
+    },
+    'laravel-sql-loader-go': {
+        id: 'go.yajrabox.com/sqlloader',
+        description: 'Load CSV files and Go slices into Oracle tables with SQL*Loader.',
+    },
+    'laravel-sql-loader-rust': {
+        id: 'laravel-sql-loader',
+        description: 'Load CSV files and in-memory rows into Oracle from async Rust.',
     },
     'laravel-acl': {
         id: 'yajra/laravel-acl',

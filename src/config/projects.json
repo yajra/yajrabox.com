@@ -192,6 +192,22 @@
         "forks": 0
     },
     {
+        "name": "laravel-sql-loader-go",
+        "description": "Load CSV files and rows into Oracle with SQL*Loader from Laravel for Go.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
+    },
+    {
+        "name": "laravel-sql-loader-rust",
+        "description": "Load CSV files and rows into Oracle with SQL*Loader from Laravel for Rust.",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 0,
+        "issues": 0,
+        "forks": 0
+    },
+    {
         "name": "laravel-acl-go",
         "description": "Manage roles, grant permissions, and authorize requests in Laravel for Go.",
         "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",

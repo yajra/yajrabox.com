@@ -106,6 +106,7 @@ test('the directory leads with each package family and preserves the remaining r
     const families = [
         ['DataTables', 'laravel-datatables', 'laravel-datatables-go', 'laravel-datatables-rust'],
         ['Oracle', 'laravel-oci8', 'laravel-oracle-go', 'laravel-oracle-rust'],
+        ['SQL Loader', 'laravel-sql-loader', 'laravel-sql-loader-go', 'laravel-sql-loader-rust'],
         ['ACL', 'laravel-acl', 'laravel-acl-go', 'laravel-acl-rust'],
         ['Address', 'laravel-address', 'laravel-address-go', 'laravel-address-rust'],
     ];
@@ -113,7 +114,8 @@ test('the directory leads with each package family and preserves the remaining r
         const row = cards.slice(index * 3, index * 3 + 3).map(card => card.name);
         assert.deepEqual(row, names);
         assert.deepEqual(row.map(projectEcosystem), ['PHP', 'Go', 'Rust']);
-        assert(row.every(name => projectGroup(name) === topic));
+        const group = topic === 'SQL Loader' ? 'Oracle' : topic;
+        assert(row.every(name => projectGroup(name) === group));
         assert.equal(projectTitle(row[1]), topic + ' for Go');
         assert.equal(projectTitle(row[2]), topic + ' for Rust');
     }
@@ -173,6 +175,12 @@ test('project links only select available plugin pages', () => {
     assert.equal(loader.href, '/docs/laravel-sql-loader/1.0');
     assert.equal(loader.package.href, 'https://packagist.org/packages/yajra/laravel-sql-loader');
     assert.deepEqual(loader.versions.map(link => link.version), ['master', '1.0']);
+    const loaderGo = projectLinks('laravel-sql-loader-go', docs);
+    assert.equal(loaderGo.package.href, 'https://go.yajrabox.com/sqlloader');
+    assert.equal(loaderGo.href, 'https://pkg.go.dev/go.yajrabox.com/sqlloader');
+    const loaderRust = projectLinks('laravel-sql-loader-rust', docs);
+    assert.equal(loaderRust.package.href, 'https://crates.io/crates/laravel-sql-loader');
+    assert.equal(loaderRust.href, 'https://docs.rs/laravel-sql-loader/latest/');
     assert.equal(projectLinks('zillow', docs).href, 'https://github.com/yajra/zillow');
     const paths = new Set(docs.flatMap(({ base, pages }) => [base, ...pages.map(page => base + '/' + page)]));
     for (const { name } of projects) {
