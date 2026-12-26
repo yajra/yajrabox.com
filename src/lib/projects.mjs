@@ -10,6 +10,7 @@ export const registries = {
 const families = [
     ['laravel-datatables', 'laravel-datatables-go', 'laravel-datatables-rust'],
     ['laravel-oci8', 'laravel-oracle-go', 'laravel-oracle-rust'],
+    ['laravel-sql-loader', 'laravel-sql-loader-go', 'laravel-sql-loader-rust'],
     ['laravel-acl', 'laravel-acl-go', 'laravel-acl-rust'],
     ['laravel-address', 'laravel-address-go', 'laravel-address-rust'],
 ];
@@ -39,6 +40,18 @@ const featured = {
     'laravel-oracle-rust': {
         id: 'laravel-oracle-rust',
         description: 'Run Oracle queries, update schemas, and call stored procedures from Rust.',
+    },
+    'laravel-sql-loader': {
+        id: 'yajra/laravel-sql-loader',
+        description: 'Bulk load CSV files and arrays into Oracle tables with SQL*Loader.',
+    },
+    'laravel-sql-loader-go': {
+        id: 'go.yajrabox.com/sqlloader',
+        description: 'Bulk load CSV files and slices into Oracle tables with SQL*Loader from Go.',
+    },
+    'laravel-sql-loader-rust': {
+        id: 'laravel-sql-loader',
+        description: 'Bulk load CSV files and rows into Oracle tables with SQL*Loader from Rust.',
     },
     'laravel-acl': {
         id: 'yajra/laravel-acl',
@@ -81,7 +94,7 @@ export function projectEcosystem(name) {
 
 export function projectTitle(name) {
     const labels = {
-        datatables: 'DataTables', html: 'HTML', acl: 'ACL', ui: 'UI', oci8: 'OCI8',
+        datatables: 'DataTables', html: 'HTML', acl: 'ACL', ui: 'UI', sql: 'SQL', oci8: 'OCI8',
         pdo: 'PDO', via: 'via', 'yajrabox.com': 'YajraBox.com', 'go.yajrabox.com': 'go.yajrabox.com',
     };
     const port = name.match(/^laravel-(.+)-(go|rust)$/);
@@ -91,7 +104,7 @@ export function projectTitle(name) {
 
 export function projectGroup(name) {
     if (name.includes('datatables')) return 'DataTables';
-    if (name.includes('oci8') || name.includes('oracle')) return 'Oracle';
+    if (name.includes('oci8') || name.includes('oracle') || name.startsWith('laravel-sql-loader')) return 'Oracle';
     if (name.startsWith('laravel-acl')) return 'ACL';
     if (name.startsWith('laravel-address')) return 'Address';
     return 'Other';

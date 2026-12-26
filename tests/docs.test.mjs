@@ -96,6 +96,8 @@ test('the project directory groups related packages and preserves their acronyms
     assert.equal(projectGroup('pdo-via-oci8'), 'Oracle');
     assert.equal(projectGroup('homestead-oracle'), 'Oracle');
     assert.equal(projectGroup('laravel-auditable'), 'Other');
+    assert.equal(projectTitle('laravel-sql-loader'), 'Laravel SQL Loader');
+    assert.equal(projectGroup('laravel-sql-loader'), 'Oracle');
 });
 
 test('the directory leads with each package family and preserves the remaining repository order', () => {
@@ -104,6 +106,7 @@ test('the directory leads with each package family and preserves the remaining r
     const families = [
         ['DataTables', 'laravel-datatables', 'laravel-datatables-go', 'laravel-datatables-rust'],
         ['Oracle', 'laravel-oci8', 'laravel-oracle-go', 'laravel-oracle-rust'],
+        ['Oracle', 'laravel-sql-loader', 'laravel-sql-loader-go', 'laravel-sql-loader-rust'],
         ['ACL', 'laravel-acl', 'laravel-acl-go', 'laravel-acl-rust'],
         ['Address', 'laravel-address', 'laravel-address-go', 'laravel-address-rust'],
     ];
@@ -112,8 +115,9 @@ test('the directory leads with each package family and preserves the remaining r
         assert.deepEqual(row, names);
         assert.deepEqual(row.map(projectEcosystem), ['PHP', 'Go', 'Rust']);
         assert(row.every(name => projectGroup(name) === topic));
-        assert.equal(projectTitle(row[1]), topic + ' for Go');
-        assert.equal(projectTitle(row[2]), topic + ' for Rust');
+        const title = names[0] === 'laravel-sql-loader' ? 'SQL Loader' : topic;
+        assert.equal(projectTitle(row[1]), title + ' for Go');
+        assert.equal(projectTitle(row[2]), title + ' for Rust');
     }
     const featured = families.flatMap(([, ...names]) => names);
     assert.deepEqual(cards.slice(featured.length), incoming.filter(card => !featured.includes(card.name)));
@@ -161,6 +165,17 @@ test('Go modules and Rust crates link to their published names and docs without 
     assert(projects.some(project => project.name === 'go.yajrabox.com'));
     assert.equal(projectEcosystem('go.yajrabox.com'), 'Go');
     assert.equal(projectLinks('go.yajrabox.com', docs).href, 'https://go.yajrabox.com/');
+});
+
+test('SQL Loader links use the published Go module and Rust crate', () => {
+    const docs = readEditions();
+    const go = projectLinks('laravel-sql-loader-go', docs);
+    assert.equal(go.package.href, 'https://go.yajrabox.com/sqlloader');
+    assert.equal(go.href, 'https://pkg.go.dev/go.yajrabox.com/sqlloader');
+    const rust = projectLinks('laravel-sql-loader-rust', docs);
+    assert.equal(rust.package.href, 'https://crates.io/crates/laravel-sql-loader');
+    assert.equal(rust.href, 'https://docs.rs/laravel-sql-loader/latest/');
+    assert.deepEqual([...go.versions, ...rust.versions], []);
 });
 
 test('project links only select available plugin pages', () => {
