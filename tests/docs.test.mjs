@@ -96,6 +96,8 @@ test('the project directory groups related packages and preserves their acronyms
     assert.equal(projectGroup('pdo-via-oci8'), 'Oracle');
     assert.equal(projectGroup('homestead-oracle'), 'Oracle');
     assert.equal(projectGroup('laravel-auditable'), 'Other');
+    assert.equal(projectTitle('laravel-sql-loader'), 'Laravel SQL Loader');
+    assert.equal(projectGroup('laravel-sql-loader'), 'Oracle');
 });
 
 test('the directory leads with each package family and preserves the remaining repository order', () => {
@@ -167,6 +169,10 @@ test('project links only select available plugin pages', () => {
     const docs = readEditions();
     assert.equal(projectLinks('laravel-datatables-html', docs).href, '/docs/laravel-datatables/13.0/html-installation');
     assert.equal(projectLinks('pdo-via-oci8', docs).href, '/docs/laravel-oci8/13.0');
+    const loader = projectLinks('laravel-sql-loader', docs);
+    assert.equal(loader.href, '/docs/laravel-sql-loader/1.0');
+    assert.equal(loader.package.href, 'https://packagist.org/packages/yajra/laravel-sql-loader');
+    assert.deepEqual(loader.versions.map(link => link.version), ['master', '1.0']);
     assert.equal(projectLinks('zillow', docs).href, 'https://github.com/yajra/zillow');
     const paths = new Set(docs.flatMap(({ base, pages }) => [base, ...pages.map(page => base + '/' + page)]));
     for (const { name } of projects) {

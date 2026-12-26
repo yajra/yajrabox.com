@@ -152,6 +152,14 @@
         "forks": 0
     },
     {
+        "name": "laravel-sql-loader",
+        "description": "Oracle SQL*Loader for Laravel",
+        "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",
+        "stars": 9,
+        "issues": 0,
+        "forks": 5
+    },
+    {
         "name": "laravel-datatables-go",
         "description": "Server-side DataTables processing in Laravel for Go, including search, sorting, and pagination.",
         "avatar": "https://avatars.githubusercontent.com/u/2687997?v=4",

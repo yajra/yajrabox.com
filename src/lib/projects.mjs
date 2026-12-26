@@ -40,6 +40,10 @@ const featured = {
         id: 'laravel-oracle-rust',
         description: 'Run Oracle queries, update schemas, and call stored procedures from Rust.',
     },
+    'laravel-sql-loader': {
+        id: 'yajra/laravel-sql-loader',
+        description: 'Bulk load CSV files and arrays into Oracle tables with SQL*Loader.',
+    },
     'laravel-acl': {
         id: 'yajra/laravel-acl',
         description: 'Assign roles and permissions to users and check access in Laravel.',
@@ -81,7 +85,7 @@ export function projectEcosystem(name) {
 
 export function projectTitle(name) {
     const labels = {
-        datatables: 'DataTables', html: 'HTML', acl: 'ACL', ui: 'UI', oci8: 'OCI8',
+        datatables: 'DataTables', html: 'HTML', acl: 'ACL', ui: 'UI', sql: 'SQL', oci8: 'OCI8',
         pdo: 'PDO', via: 'via', 'yajrabox.com': 'YajraBox.com', 'go.yajrabox.com': 'go.yajrabox.com',
     };
     const port = name.match(/^laravel-(.+)-(go|rust)$/);
@@ -91,7 +95,7 @@ export function projectTitle(name) {
 
 export function projectGroup(name) {
     if (name.includes('datatables')) return 'DataTables';
-    if (name.includes('oci8') || name.includes('oracle')) return 'Oracle';
+    if (name.includes('oci8') || name.includes('oracle') || name.startsWith('laravel-sql-loader')) return 'Oracle';
     if (name.startsWith('laravel-acl')) return 'ACL';
     if (name.startsWith('laravel-address')) return 'Address';
     return 'Other';

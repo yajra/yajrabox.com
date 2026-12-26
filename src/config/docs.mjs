@@ -20,6 +20,11 @@ export const packages = {
         current: '13.0',
         versions: ['master', '13.0', '12.0', '11.0', '4.0', '3.0', '2.0'],
     },
+    'laravel-sql-loader': {
+        title: 'Laravel SQL Loader',
+        current: '1.0',
+        versions: ['master', '1.0'],
+    },
 };
 
 export const defaultPackage = 'laravel-datatables';
