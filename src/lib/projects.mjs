@@ -47,11 +47,11 @@ const featured = {
     },
     'laravel-sql-loader-go': {
         id: 'go.yajrabox.com/sqlloader',
-        description: 'Load CSV files and Go slices into Oracle tables with SQL*Loader.',
+        description: 'Bulk load CSV files and slices into Oracle tables with SQL*Loader from Go.',
     },
     'laravel-sql-loader-rust': {
         id: 'laravel-sql-loader',
-        description: 'Load CSV files and in-memory rows into Oracle from async Rust.',
+        description: 'Bulk load CSV files and rows into Oracle tables with SQL*Loader from Rust.',
     },
     'laravel-acl': {
         id: 'yajra/laravel-acl',
